@@ -3,15 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fixture Exchange prototype (Copy)</title>
+<title>Fixture Exchange (demo)</title>
 <meta name="claude:search" content="A clickable prototype of Fixture Exchange, a platform for directors of sport at prep schools to arrange fixtures. Directors view a term calendar of every team, request fixtures from available schools, advertise dates on Fixtures wanted, plan standing fixtures years ahead, track changes to a published list, export the term to Excel and manage their school kit. Navy and green interface with Fixtures, Season and Community sections; similar to a shared booking calendar or fixture marketplace.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f6f5,#0a110d);--card:light-dark(#ffffff,#111a15);--ink:light-dark(#0f1a14,#e6eee9);--mut:light-dark(#5f6d65,#93a69b);--line:light-dark(#e2e8e4,#21302a);--soft:light-dark(#eef2ef,#18251e);--brand:#132a52;--pri:light-dark(#1f3f7a,#6b95e6);--away:light-dark(#2f62b8,#5f8fe0);--pitch:#0c4a2c;--home:light-dark(#17663f,#3aa86a);--acc:light-dark(#cf5418,#ff8a4c);--sh:0 1px 2px rgb(16 32 24/.06);--gold:light-dark(#b8860b,#f2c14e);--hd:"IBM Plex Sans",system-ui,sans-serif;--ui:"IBM Plex Sans",system-ui,sans-serif}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f5,#0a110d);--card:light-dark(#ffffff,#111a15);--ink:light-dark(#0f1a14,#e6eee9);--mut:light-dark(#5f6d65,#93a69b);--line:light-dark(#e2e8e4,#21302a);--soft:light-dark(#eef2ef,#18251e);--brand:#132a52;--pri:light-dark(#1f3f7a,#6b95e6);--away:light-dark(#2f62b8,#5f8fe0);--pitch:#0c4a2c;--home:light-dark(#17663f,#3aa86a);--acc:light-dark(#cf5418,#ff8a4c);--sh:0 1px 2px rgb(16 32 24/.06);--gold:light-dark(#b8860b,#f2c14e);--bad:light-dark(#b42318,#ff8a80);--badbg:light-dark(#fdecea,#3a1512);--okbg:light-dark(#e3f3ea,#143322);--okfg:light-dark(#1f7a49,#7fd6a3);--hd:"IBM Plex Sans",system-ui,sans-serif;--ui:"IBM Plex Sans",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
+html{scroll-padding-top:130px;scroll-padding-bottom:96px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2{font-family:var(--hd);font-weight:600;letter-spacing:-.015em;line-height:1.15;margin:0}
 h3{font-family:var(--ui);font-weight:600;letter-spacing:-.01em;line-height:1.25;margin:0}
@@ -25,13 +29,17 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <style>
 header.topbar{position:sticky;top:0;background:#132a52;color:#fff;z-index:30}
 header.topbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#2e9b5f 0 25%,#f2c14e 25% 50%,#ff7a2f 50% 75%,#5f8fe0 75%)}
-.tabs{display:flex;gap:2px;margin-right:auto;margin-left:18px}
-.tabs button{display:flex;align-items:center;gap:7px;background:none;border:0;color:#ffffffc7;padding:8px 12px;border-radius:9px;font-weight:600;font-size:15px;min-height:42px;cursor:pointer;position:relative;white-space:nowrap}
-.tabs button:hover{background:#ffffff14;color:#fff}
-.tabs button[aria-current=page]{background:#ffffff24;color:#fff}
-.tabs .badge,.bnav .badge{font-style:normal}.tabs .badge{margin-left:2px}
-@media(max-width:1400px){.who span:last-child{display:none}}
-@media(max-width:1080px){.tabs button span{display:none}.tabs .badge{position:absolute;top:2px;right:0}}
+.hin{position:relative;max-width:1240px;margin:0 auto;padding:0 max(3vw,16px) 3px;display:flex;align-items:stretch;justify-content:space-between;gap:16px;min-height:62px}
+.lft,.right{display:flex;align-items:center}.lft{gap:10px}.right{gap:6px}
+.logo{display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;cursor:pointer;padding:4px 0}
+.word{font-family:var(--hd);font-size:21px;font-weight:600;letter-spacing:0;white-space:nowrap}.word span{font-weight:500;opacity:.78}
+.tabs{display:flex;align-self:stretch;gap:4px;margin-right:auto;margin-left:28px}
+.tabs svg{display:none}
+.tabs button{display:flex;align-items:center;gap:7px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-3px;color:#ffffffb3;padding:0 14px;height:100%;font-weight:500;font-size:15px;cursor:pointer;position:relative;white-space:nowrap}
+.tabs button:hover{color:#fff}
+.tabs button[aria-current=page]{color:#fff;font-weight:600;border-bottom-color:#fff}
+.tabs .badge,.bnav .badge{font-style:normal}.tabs .badge{margin-left:6px;font-size:12px;line-height:18px;padding:0 6px}
+@media(max-width:1080px){.tabs svg{display:block}.tabs button span{display:none}.tabs .badge{position:absolute;top:8px;right:0}}
 @media(max-width:760px){.tabs{display:none}}
 .bnav{display:none}
 @media(max-width:760px){.bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 18px rgb(0 0 0/.08)}
@@ -39,34 +47,17 @@ header.topbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height
 .bnav button[aria-current=page]{color:var(--pri);background:color-mix(in srgb,var(--pri) 9%,transparent)}
 .bnav .badge{position:absolute;top:2px;left:calc(50% + 6px)}
 body{padding-bottom:70px}#toast{bottom:82px}}
-.subnav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:70px;z-index:20}
-.sn{max-width:1240px;margin:0 auto;padding:6px max(3vw,16px);display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap}
-.snh{font-family:var(--hd);font-weight:600;font-size:18px;display:flex;flex-direction:column;line-height:1.1}
-.snh small{font-family:var(--ui);font-weight:500;font-size:13px;color:var(--mut)}
-.snl{display:flex;gap:4px;overflow-x:auto;flex:1}
-.snl button{flex:none;display:flex;align-items:center;gap:6px;background:none;border:0;border-bottom:3px solid transparent;color:var(--mut);font-weight:600;font-size:15px;padding:10px 12px;min-height:46px;cursor:pointer}
-.snl button:hover{color:var(--ink)}
-.snl button[aria-current=page]{color:var(--pri);border-bottom-color:var(--pri)}
-.snl .badge{font-style:normal}
-.who{cursor:pointer;border-radius:10px;padding:4px 6px}.who:hover{background:#ffffff14}
-@media(max-width:520px){.who{display:none!important}.word{font-size:16px!important}.mb{padding:8px 10px!important}.hin{gap:8px!important}.mbt{display:none}}
-@media(max-width:760px){.snh{display:none}.subnav{top:70px}}
-.lft{display:flex;align-items:center;gap:10px}
-.bkb{display:flex;align-items:center;gap:4px;background:#ffffff14;border:1px solid #ffffff3d;color:#fff;border-radius:10px;padding:8px 12px 8px 8px;min-height:44px;cursor:pointer;font-weight:600;font-size:15px}
-.bkb[hidden]{display:none}.bkb:hover{background:#ffffff24}
-@media(max-width:520px){.bkb span,.who{display:none}.word{font-size:20px}}
-.hin{position:relative;max-width:1240px;margin:0 auto;padding:10px max(3vw,16px);display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
-.logo{display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;cursor:pointer;padding:4px 0}
-.word{font-family:var(--hd);font-size:21px;font-weight:600;letter-spacing:0;white-space:nowrap}.word span{font-weight:500;opacity:.78}
-.right{display:flex;align-items:center;gap:14px}
-.who{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.25}
-.who small{opacity:.75;font-size:13px}
-.av{width:36px;height:36px;border-radius:50%;background:#ffffff24;display:grid;place-items:center;font-weight:600;font-size:13px;flex:none}
-@media(max-width:600px){.who span:last-child{display:none}}
-.mb{display:flex;align-items:center;gap:8px;background:#ffffff14;border:1px solid #ffffff3d;color:#fff;border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:600;font-size:15px}
-.mb:hover{background:#ffffff24}
+.sbtn{display:flex;align-items:center;justify-content:center;background:none;border:0;color:#fff;width:40px;height:40px;padding:0;border-radius:50%;cursor:pointer}
+.sbtn:hover{background:#ffffff1a}
+.who{display:flex;align-items:center;background:none;border:0;color:inherit;cursor:pointer;border-radius:50%;padding:2px}.who:hover{background:#ffffff14}
+.av{width:34px;height:34px;border-radius:50%;background:#ffffff26;display:grid;place-items:center;font-weight:600;font-size:12.5px;flex:none}
+.mb{display:flex;align-items:center;gap:8px;background:none;border:1px solid #ffffff33;color:#fff;border-radius:10px;padding:6px 12px;min-height:38px;margin-left:4px;cursor:pointer;font-weight:500;font-size:14.5px}
+.mb:hover{background:#ffffff14}
 .mb[aria-expanded=true]{background:#fff;color:var(--brand);border-color:#fff}
+.mb .badge{margin-left:2px}
 .badge{background:var(--acc);color:#fff;border-radius:10px;padding:0 7px;font-size:13px;font-weight:600;line-height:20px}
+@media(max-width:520px){.who{display:none}.word{font-size:16px}.mb{padding:8px 10px}.hin{gap:8px}.mbt{display:none}}
+@media(max-width:440px){.word{display:none}}
 #menu{position:absolute;right:max(3vw,16px);top:calc(100% - 2px);width:min(340px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px rgb(8 24 16/.22);padding:8px;max-height:calc(100vh - 90px);overflow:auto}
 #menu[hidden]{display:none}
 #menu h4{margin:10px 10px 2px;font-size:13px;color:var(--mut);font-weight:600}
@@ -74,6 +65,11 @@ body{padding-bottom:70px}#toast{bottom:82px}}
 #menu button:hover{background:var(--soft)}
 #menu button[aria-current=page]{background:color-mix(in srgb,var(--pri) 12%,var(--card));color:var(--pri);font-weight:600}
 #menu hr{border:0;border-top:1px solid var(--line);margin:8px 4px}
+#menu small{color:var(--mut);font-size:12.5px;font-weight:500}
+.demo{background:light-dark(#fff8e6,#2a2210);color:light-dark(#6b4a00,#f2d58a);border-bottom:1px solid light-dark(#f0dca8,#4a3a14);font-size:14px}
+.demo .di{max-width:1240px;margin:0 auto;padding:6px max(3vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+@media(max-width:600px){.demo .di{padding:2px 16px;gap:0 12px;font-size:13px}.demo .ds{display:none}}
+.demo .lnk{color:inherit;text-decoration:underline;min-height:32px;font-size:14px;padding:4px 0}
 </style>
 <div id="app">
 <header class="topbar"><div class="hin">
@@ -83,8 +79,8 @@ body{padding-bottom:70px}#toast{bottom:82px}}
     </button></div>
     <nav id="tabs" class="tabs" aria-label="Main"></nav>
     <div class="right">
-      <button id="sbtn" class="sbtn" data-a="search" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search</span><kbd>/</kbd></button>
-      <div class="who" data-a="go" data-v="my-school" role="button" tabindex="0" title="Your school"><span class="av" id="avi">BG</span><span id="whon">Ben Green<br><small>Ludgrove</small></span></div>
+      <button id="sbtn" class="sbtn" data-a="search" aria-label="Search (press /)" title="Search (press /)"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
+      <button class="who" id="who" data-a="go" data-v="my-school" title="Your school" aria-label="Your school"><span class="av" id="avi" aria-hidden="true">BG</span></button>
       <button id="mb" class="mb" data-a="menu" aria-expanded="false" aria-controls="menu"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="mbt">Menu</span><span class="badge" id="mbadge" hidden></span></button>
     </div>
     <nav id="menu" aria-label="Site menu" hidden></nav>
@@ -96,7 +92,7 @@ main{padding:28px max(3vw,16px) 72px;max-width:1240px;margin:0 auto}
 .top h1{font-size:clamp(28px,3vw,34px)}
 .top p{margin:6px 0 0;max-width:64ch}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
-.c.os{background:#eef0f4;color:#5b6577;border-color:#d9dee7}.c.os small{font-size:11.5px}
+.c.os{background:light-dark(#eef0f4,#1c2530);color:var(--mut);border-color:light-dark(#d9dee7,#2c3a48)}.c.os small{font-size:11.5px}
 .custbar{position:sticky;top:64px;z-index:20;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px;box-shadow:var(--sh)}.custbar div{flex:1;display:grid}.custbar div span{font-size:13px;color:var(--mut)}
 @media(max-width:700px){.custbar{top:58px;flex-wrap:wrap}.custbar div{order:-1;flex-basis:100%}}
 .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
@@ -114,8 +110,8 @@ main{padding:28px max(3vw,16px) 72px;max-width:1240px;margin:0 auto}
 .dh:hover{background:var(--soft);color:var(--ink)}
 .grid tbody th{position:sticky;left:0;background:var(--card);text-align:left;font-size:14px;font-weight:600;padding:0 10px 0 4px;z-index:1;white-space:nowrap}
 .grid tr.ag>*{padding-top:10px}
-.c{width:68px;height:44px;border-radius:8px;border:1.5px solid transparent;display:grid;place-content:center;cursor:pointer;line-height:1.1;padding:0}
-.c small{font-size:13px;opacity:.85}.c b{font-size:13.5px;font-weight:600;letter-spacing:.01em;display:inline-flex;align-items:center;gap:3px}
+.c{width:74px;height:46px;border-radius:8px;border:1.5px solid transparent;display:grid;place-content:center;cursor:pointer;line-height:1.1;padding:0}
+.c small{font-size:14px;opacity:.9}.c b{font-size:14px;font-weight:600;letter-spacing:.01em;display:inline-flex;align-items:center;gap:3px}
 .hm{background:var(--home);color:#fff}
 .aw{background:var(--away);border-color:var(--away);color:#fff}
 .pc{border:1.5px dashed var(--pri);background:color-mix(in srgb,var(--pri) 7%,var(--card));color:var(--pri)}
@@ -178,10 +174,10 @@ table.t th{font-size:13px;color:var(--mut);font-weight:600}
 .ok{color:var(--home);font-weight:600}
 .places{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
 .places i{display:block;height:100%;background:var(--acc)}
-.stp{font-weight:600;font-size:14px;padding:4px 10px;border-radius:20px}.stp.ok{background:#e3f3ea;color:#1f7a49}.stp.no{background:#fdecea;color:#b42318}
+.stp{font-weight:600;font-size:14px;padding:4px 10px;border-radius:20px}.stp.ok{background:var(--okbg);color:var(--okfg)}.stp.no{background:var(--badbg);color:var(--bad)}
 .card.done.newr{outline:2px solid #3fbf7f}
-.emwrap{max-width:660px;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--sh);background:#eef1f6}
-.emhd{background:#fff;padding:12px 18px;font-size:14px;color:var(--mut);border-bottom:1px solid var(--line);display:grid;gap:3px}.emhd b{color:var(--ink,#1a1f2b);font-weight:600}
+.emwrap{color-scheme:light;color:#1d2433;max-width:660px;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--sh);background:#eef1f6}
+.emhd{background:#fff;padding:12px 18px;font-size:14px;color:var(--mut);border-bottom:1px solid var(--line);display:grid;gap:3px}.emhd b{color:#1a1f2b;font-weight:600}.emhd{color:#5b6577!important}
 .em{max-width:600px;margin:22px auto;background:#fff;border-radius:10px;overflow:hidden;font:15px/1.55 'IBM Plex Sans',Arial,sans-serif;color:#1d2433;box-shadow:0 1px 3px rgb(0 0 0/.08)}
 .emtop{background:#132a52;color:#fff;padding:18px 26px;display:flex;align-items:center;gap:10px}
 .emtop .wm{font-weight:600;font-size:19px;letter-spacing:.2px}.emtop .wm span{color:#8fb8ff}.emtop .dt{margin-left:auto;font-size:13px;opacity:.8}
@@ -194,7 +190,7 @@ table.t th{font-size:13px;color:var(--mut);font-weight:600}
 .embtn{display:inline-block;background:#ff7a2f;color:#fff!important;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:8px;margin:4px 0 18px}
 .emquote{border-left:4px solid #2f62b8;background:#f3f6fb;padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 18px;white-space:pre-wrap}
 .emfoot{background:#f3f6fb;padding:16px 26px;font-size:12.5px;color:#6b7485;text-align:center;line-height:1.6}.emfoot a{color:#2f62b8}
-.emseg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 12px}.emseg button{border:0;background:#fff;padding:8px 14px;font:600 14px var(--ui);cursor:pointer}.emseg button.on{background:var(--pri);color:#fff}
+.emseg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 12px}.emseg button{border:0;background:var(--card);padding:8px 14px;font:600 14px var(--ui);cursor:pointer}.emseg button.on{background:var(--pri);color:#fff}
 @media(max-width:600px){.emstats{grid-template-columns:1fr 1fr 1fr}.embody{padding:18px 16px 4px}.emrow .d{min-width:70px}}
 .digest{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:22px;max-width:640px}
 .digest h3{font-size:19px;margin-bottom:4px}
@@ -212,21 +208,7 @@ table.t th{font-size:13px;color:var(--mut);font-weight:600}
 .hb{background:#fff;color:var(--brand);border-color:#fff}
 .hg{background:transparent;color:#fff;border-color:#ffffff59;box-shadow:none}
 .hr{background:#0a17338c;backdrop-filter:blur(2px);border:1px solid #ffffff1f;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
-.ch{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap}
-.ch b{font-family:var(--ui);font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1;display:block}.ch span{color:#ffffffc4;font-size:14px}.rg{display:flex;align-items:center;gap:12px}
-.ch label{color:#ffffffc4}.ch select{background:#fff;color:#0f1a14;border-color:#fff}
-.cov{display:flex;gap:4px;height:170px}
 .wkt{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.wkt b{display:block;font-size:17px}.wkt span{font-size:13.5px;opacity:.8}.wkn2{display:flex;gap:4px}.wkn2 .b{min-height:32px;padding:4px 10px}
-.wkg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
-.wkd{background:#ffffff14;border-radius:9px;padding:6px 5px;min-height:150px;display:flex;flex-direction:column;gap:4px}.wkd.empty,.wkd.wkx{opacity:.6}.wkd.wkx{background:repeating-linear-gradient(135deg,#ffffff10 0 6px,transparent 6px 12px)}.wkd.tod{outline:2px solid var(--acc)}
-.wkh{display:flex;justify-content:space-between;align-items:baseline;gap:3px;flex-wrap:wrap;font-size:12.5px;padding:0 2px 2px}.wkh span{font-size:15px;font-weight:600}
-.wkn{margin:0;font-size:11.5px;opacity:.8;text-align:center;padding-top:6px}
-.wkf{display:flex;flex-direction:column;gap:1px;align-items:stretch;text-align:left;border:0;border-left:3px solid;border-radius:6px;padding:4px 4px;font:12px/1.25 var(--ui);color:inherit;background:#ffffff1c;cursor:pointer;width:100%}
-.wkf b{font-weight:600;font-size:12.5px}.wkr{display:flex;align-items:center;gap:4px;white-space:nowrap}.wkr .ico{margin-left:auto}.wkf small{display:block;font-size:11px;opacity:.85}.wkf .ico{vertical-align:-2px}.wkf:hover{background:#ffffff30}
-.wkf.h{border-color:#3fbf7f}.wkf.a{border-color:#6f9cf0}.wkf.fe{border-color:var(--gold,#e0a42b)}.wkf.pd{border-color:var(--acc);border-style:dashed}.wkf.off{border-color:#e05a4f;cursor:default}
-.wkk{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 3px 0 6px;vertical-align:-1px}.wkk.h{background:#3fbf7f}.wkk.a{background:#6f9cf0}
-.hero.fresh .wkd{background:#f3f5f9}.hero.fresh .wkf{background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.06)}.hero.fresh .wkf:hover{background:#eef3fb}.hero.fresh .wkd.wkx{background:repeating-linear-gradient(135deg,#e9edf3 0 6px,#f6f8fb 6px 12px)}
-@media(max-width:700px){.wkg{overflow-x:auto}}
 .tgw{overflow-x:auto}.tgt{border-collapse:separate;border-spacing:3px;width:100%}.tgt th{font-size:12px;font-weight:600;text-align:left;padding-right:4px;white-space:nowrap}.tgt .tgm{font-weight:500;opacity:.7;text-align:left;border-left:1px solid #ffffff40;padding-left:3px}.hero.fresh .tgt .tgm{border-color:var(--line)}
 .tgt td{padding:0}.tg{display:block;width:100%;min-width:12px;height:18px;border-radius:4px;border:0;padding:0;cursor:pointer}
 .tg.l0{background:#ffffff1f;box-shadow:inset 0 0 0 1px #ffffff40}.tg.l1{background:#3fbf7f55}.tg.l2{background:#3fbf7f88}.tg.l3{background:#3fbf7fc4}.tg.l4{background:#2e9b5f}
@@ -237,14 +219,7 @@ table.t th{font-size:13px;color:var(--mut);font-weight:600}
 .tgs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;border-top:1px solid #ffffff26;padding-top:10px}.hero.fresh .tgs{border-color:var(--line)}.tgs b{display:block;font-size:19px;line-height:1.15}.tgs b small{font-size:14px;opacity:.6}.tgs span{font-size:12px;opacity:.8}
 @media(max-width:600px){.tgs{grid-template-columns:1fr 1fr}.tg{min-width:8px;height:16px}.tgt{border-spacing:2px}}.tgl .tg:hover{outline:0}
 .hsw{margin:0;align-self:flex-start}.hero:not(.fresh) .hsw{border-color:#ffffff33}.hero:not(.fresh) .hsw button{background:transparent;color:#fff}.hero:not(.fresh) .hsw button.on{background:#fff;color:var(--pri)}
-.mdg{overflow-x:auto}.mdg table{border-collapse:separate;border-spacing:5px}.mdg th{font-size:13px;font-weight:600;text-align:left;padding-right:6px;white-space:nowrap}.mdg .c{width:74px;height:46px}
-.mdbar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:#e4e8ef}.mdbar i{display:block}.mdbar .h{background:#3fbf7f}.mdbar .a{background:#6f9cf0}.mdbar .p{background:var(--acc)}.wkk.p{background:var(--acc)}
 .hero .chips .chip{font-size:13px}
-.cv{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
-.cv .tr{flex:1;width:100%;background:#ffffff17;border-radius:5px;display:flex;align-items:flex-end;overflow:hidden}
-.cv i{display:block;width:100%;background:linear-gradient(#fff,#d9f0e2);border-radius:5px 5px 0 0}
-.cv.bk .tr{background:repeating-linear-gradient(45deg,#ffffff17 0 4px,transparent 4px 8px)}
-.cv span{font-size:13px;color:#ffffffa8}
 .cap{margin:0;font-size:13.5px;color:#ffffffb3}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px}
 @media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}}
@@ -283,22 +258,7 @@ body.home::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--
 .mm{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:14px}
 .tchip{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:5px 12px;min-height:34px;cursor:pointer;font-weight:600;font-size:14px}
 .tchip:hover{border-color:var(--home);color:var(--home)}
-.tro{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-top:1px solid var(--line)}
-.tro>svg{color:color-mix(in srgb,var(--mut) 45%,var(--line));flex:none}
-.tro.won>svg{color:var(--gold)}
-.tro.won{background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 12%,transparent),transparent 70%)}
-.tro b{font-family:var(--hd);font-size:16px}
-.tro p{margin:0;font-size:14px;color:var(--mut)}
-.tro .meter{height:6px;margin:6px 0 2px;max-width:220px}
-.tro .meter i{background:var(--gold)}
-.wonl{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;color:var(--gold)}
-.clean{display:flex;gap:14px;align-items:center;padding:16px 4px;border-top:1px solid var(--line);color:var(--gold)}
-.clean b{font-family:var(--ui);font-size:22px;color:var(--ink)}.clean p{margin:0;color:var(--mut)}
 .ico{flex:none;vertical-align:-3px}
-.cf{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
-.cf i{position:absolute;top:-14px;width:8px;height:13px;border-radius:2px;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(106vh) rotate(620deg)}}
-#toast.cheer{background:var(--brand);border:1px solid #ffffff33}
 .pub{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:14px;box-shadow:var(--sh);font-size:15px}
 .st{font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);font-size:13.5px;white-space:nowrap}
 .st.ok{background:color-mix(in srgb,var(--home) 15%,var(--card));color:var(--home)}
@@ -355,9 +315,6 @@ input[type=color]{width:64px;height:44px;padding:3px;cursor:pointer}
 .qa .qi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .q1{background:color-mix(in srgb,var(--home) 15%,var(--card));color:var(--home)}.q2{background:color-mix(in srgb,var(--away) 15%,var(--card));color:var(--away)}.q3{background:color-mix(in srgb,#f2c14e 25%,var(--card));color:var(--gold)}.q4{background:color-mix(in srgb,var(--acc) 15%,var(--card));color:var(--acc)}.q5{background:color-mix(in srgb,var(--pri) 13%,var(--card));color:var(--pri)}
 .qa b{font-size:15.5px;display:flex;align-items:center;gap:6px}.qa b .badge{font-style:normal}.qa small{color:var(--mut);font-size:13.5px}
-.sbtn{display:flex;align-items:center;gap:8px;background:#ffffff14;border:1px solid #ffffff3d;color:#fff;border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer;font-weight:600;font-size:15px}
-.sbtn:hover{background:#ffffff24}.sbtn kbd{font:600 12px var(--ui);border:1px solid #ffffff59;border-radius:5px;padding:1px 6px;opacity:.85}
-@media(max-width:1180px){.sbtn span,.sbtn kbd{display:none}}
 #ov.spal{place-items:start center;padding-top:10vh}
 #ov.spal .sheet{max-width:620px}
 #sq{font-size:18px;min-height:50px}
@@ -379,47 +336,18 @@ tr.hl th{color:var(--acc)}tr.hl td .c{outline:2px solid var(--acc);outline-offse
 .wzn{border-top:1px solid var(--line);padding-top:14px}
 .done{display:grid;justify-items:center;text-align:center;gap:6px;padding:10px 0}.done h2{font-size:30px}
 .wait{color:var(--acc);font-weight:600;font-size:14px}
-.chat{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);height:min(640px,calc(100vh - 260px));min-height:420px;overflow:hidden}
-.clist{border-right:1px solid var(--line);overflow:auto;padding:8px}
 .cl{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:10px;cursor:pointer;min-height:60px}
 .cl:hover{background:var(--soft)}.cl.on{background:color-mix(in srgb,var(--pri) 10%,var(--card))}
 .cn{flex:1;display:grid;min-width:0}.cn b{font-size:15px}.cn small{color:var(--mut);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cm{display:grid;justify-items:end;gap:4px}.cm small{color:var(--mut);font-size:13px}.cm .badge{font-style:normal}
-.cpane{display:flex;flex-direction:column;min-height:0}
-.ch-h{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}.ch-h b{display:block}.ch-h small{color:var(--mut);font-size:13.5px}
-.cback{display:none}
 .cthread{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
 .bub{max-width:72%;align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 14px}
 .bub.me{align-self:flex-end;background:var(--pri);color:#fff;border-color:var(--pri);border-radius:14px 14px 4px 14px}
 .bub p{margin:0}.bub small{display:block;margin-top:4px;font-size:12.5px;opacity:.75}
 .cq{display:flex;gap:6px;overflow-x:auto;padding:10px 16px 0}.cq .chip{min-height:34px;padding:5px 12px;font-size:13.5px}
 .cin{display:flex;gap:8px;padding:10px 16px 14px;align-items:flex-end}.cin textarea{min-height:46px;resize:none}
-.cempty{margin:auto;display:grid;justify-items:center;gap:8px;color:var(--mut);padding:24px;text-align:center}
-#cbtn{position:relative}#cbtn .badge{font-style:normal}
-@media(max-width:760px){.chat{grid-template-columns:minmax(0,1fr);height:calc(100vh - 230px)}.chat .cpane{display:none}.chat.open .clist{display:none}.chat.open .cpane{display:flex}.cback{display:inline-flex}.bub{max-width:88%}}
-@media(max-width:1400px){#cbtn span,.sbtn span,.sbtn kbd{display:none}}
 .sbtn .badge,.mb .badge{margin-left:2px}
 @media(max-width:440px){.word{display:none}}
-/* refined header */
-.hin{min-height:62px!important;padding-top:0!important;padding-bottom:3px!important;align-items:stretch!important}
-.lft,.right{align-items:center}
-.tabs{align-self:stretch;margin-left:28px!important;gap:4px!important}
-.tabs svg{display:none}
-.tabs button{border-radius:0!important;background:none!important;height:100%;min-height:0!important;padding:0 14px!important;color:#ffffffb3!important;font-weight:500!important;border-bottom:2px solid transparent!important;margin-bottom:-3px}
-.tabs button:hover{color:#fff!important}
-.tabs button[aria-current=page]{color:#fff!important;font-weight:600!important;border-bottom-color:#fff!important}
-.tabs .badge{margin-left:6px;font-size:12px;line-height:18px;padding:0 6px}
-.right{gap:6px!important}
-.sbtn{background:none!important;border:0!important;width:40px;height:40px;min-height:40px!important;padding:0!important;justify-content:center;border-radius:50%!important}
-.sbtn:hover{background:#ffffff1a!important}.sbtn span,.sbtn kbd{display:none!important}
-.who{padding:2px!important}.who span:last-child{display:none!important}
-.av{width:34px!important;height:34px!important;background:#ffffff26!important;font-size:12.5px!important}
-.mb{background:none!important;border:1px solid #ffffff33!important;padding:6px 12px!important;min-height:38px!important;font-weight:500!important;font-size:14.5px!important;margin-left:4px}
-.mb:hover{background:#ffffff14!important}
-.subnav{top:62px!important}
-.sn{padding:0 max(3vw,16px)!important}
-.snl button{font-size:14.5px!important;font-weight:500!important;padding:12px 14px!important;min-height:46px!important;border-bottom-width:2px!important}
-.snl button[aria-current=page]{font-weight:600!important}
 /* message dock */
 .dock{position:fixed;right:24px;bottom:0;z-index:45;width:300px}
 .dtab{display:flex;align-items:center;gap:10px;width:100%;background:#132a52;color:#fff;border:0;border-radius:12px 12px 0 0;padding:12px 16px;font-weight:600;font-size:15px;cursor:pointer;box-shadow:0 -6px 24px rgb(0 0 0/.18)}
@@ -440,13 +368,6 @@ tr.hl th{color:var(--acc)}tr.hl td .c{outline:2px solid var(--acc);outline-offse
 .wg .hero,.wg .qa{margin:0}
 @container (max-width:780px){.hero{grid-template-columns:minmax(0,1fr)!important}}
 @media(max-width:900px){.hlay{grid-template-columns:minmax(0,1fr)}.wg{grid-column:1/-1!important}}
-.wg.ed{outline:2px dashed color-mix(in srgb,var(--pri) 45%,transparent);outline-offset:4px;border-radius:16px;cursor:grab;background:color-mix(in srgb,var(--pri) 3%,transparent)}
-.wg.ed>*:not(.wtb){pointer-events:none;opacity:.82}
-.wg.dragging{opacity:.4}.wg.over{outline:3px solid var(--acc)}
-.wtb{display:flex;align-items:center;gap:6px;background:var(--pri);color:#fff;border-radius:10px;padding:6px 8px 6px 12px;margin-bottom:10px;font-size:14px}
-.wtb .grip{letter-spacing:-3px;opacity:.7;margin-right:4px}
-.wtb button{display:grid;place-items:center;background:#ffffff1f;border:0;color:#fff;border-radius:7px;min-width:34px;height:32px;padding:0 10px;cursor:pointer;font:500 13px var(--ui)}
-.wtb button:hover{background:#ffffff33}.wtb button:disabled{opacity:.35;cursor:default}.wtb .wrm{background:#ffffff14}
 .wpanel{display:grid!important;gap:10px}.wpanel p{margin:0}
 .hsty .b.sm{min-height:34px}
 .hsty .b svg{vertical-align:-3px;margin-right:6px}
@@ -469,6 +390,9 @@ tr.hl th{color:var(--acc)}tr.hl td .c{outline:2px solid var(--acc);outline-offse
 .wrz i{width:12px;height:110px;max-height:70%;border-radius:8px;background:var(--pri);box-shadow:0 0 0 4px var(--card)}
 .wg.nearedge,.wg.nearedge *{cursor:ew-resize!important}.wg.nearedge .wrz i{background:var(--acc)}
 .wg.dragging{opacity:.35}.wg.resizing .wov{border-color:var(--acc)}
+.wctl{position:absolute;left:16px;bottom:16px;display:flex;gap:6px;flex-wrap:wrap}
+.wctl button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:36px;font:600 14px var(--ui);cursor:pointer;box-shadow:var(--sh)}.wctl button:disabled{opacity:.45;cursor:default}
+@media(min-width:901px){.wctl button{font-size:20px;min-height:48px;padding:8px 16px}}
 .wghost{position:fixed;z-index:80;pointer-events:none;background:var(--pri);color:#fff;font:600 14px var(--ui);padding:8px 14px;border-radius:10px;box-shadow:0 10px 30px rgb(0 0 0/.3)}
 @media(max-width:900px){.cust{flex-direction:column;align-items:stretch}.tray{width:auto;position:static;max-height:none}.wname{font-size:15px;padding:6px 10px}.wszl{font-size:13px;right:46px;bottom:10px}.wx{width:36px;height:36px;font-size:24px}}
 .tm{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:10px;padding:2px 4px 2px 0;background:var(--card)}
@@ -489,15 +413,15 @@ th.xo .dh{color:var(--acc)}th.xo .dh::after{content:'One-off';display:block;font
 .kp.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .b.big{min-height:48px;padding:10px 20px;font-size:16px}
 .custl{text-align:right;margin:18px 0 0}.custl .lnk{font-size:14px;color:var(--mut)}
-.tbar{background:#fff4e5;color:#7a3d00;border-bottom:1px solid #f3c58b;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:8px max(3vw,16px);font-size:14.5px}
+.tbar{background:light-dark(#fff4e5,#2e1d0c);color:light-dark(#7a3d00,#ffc58f);border-bottom:1px solid light-dark(#f3c58b,#5a3a18);display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:8px max(3vw,16px);font-size:14.5px}
 .tbar .tsel{display:flex;align-items:center;gap:8px;color:inherit;font-size:14px}.tbar select{min-height:34px;padding:4px 8px}
-.tbar .lnk{color:#7a3d00;text-decoration:underline;min-height:0}
+.tbar .lnk{color:inherit;text-decoration:underline;min-height:0}
 .asl{display:grid;gap:4px}
+.clash{background:var(--badbg)}.bad{color:var(--bad)}
 .fine{font-size:13.5px;color:var(--mut);margin-top:22px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<div id="subwrap"></div>
+<div class="demo" role="note"><div class="di"><b>Demo with sample schools and data.</b><span class="ds">Nothing is sent. Changes stay in this browser.</span><button class="lnk" data-a="reset">Reset demo</button></div></div>
 <div id="testbar"></div>
 <main id="main"></main>
 <nav id="bnav" class="bnav" aria-label="Main"></nav>
@@ -513,9 +437,9 @@ footer button:hover{color:var(--home)}
 </style>
 <footer>
   <div class="fin">
-    <div><h4>Fixture Exchange</h4><p>Where directors of sport agree fixtures. SOCS stays the place where fixtures are published to parents.</p><p>Prototype with sample schools and fixtures. Nothing is saved or emailed.</p></div>
-    <div><h4>Data protection</h4><p>Holds staff contacts, team names, fixtures and messages only. Pupil names and team sheets stay in SOCS.</p></div>
-    <div><h4>Fixtures</h4><button data-a="go" data-v="home">Home</button><button data-a="go" data-v="calendar">Calendar</button><button data-a="go" data-v="find">Find opposition</button><button data-a="go" data-v="requests">Requests</button></div>
+    <div><h4>Fixture Exchange</h4><p>Agree fixtures privately with other directors of sport, with term dates and exeats checked for you. The home school enters each agreed fixture in SOCS, which publishes it to parents.</p><p>Demo with invented schools and fixtures. Nothing is emailed.</p></div>
+    <div><h4>Data protection</h4><p>Holds staff contacts, team names, fixtures and messages only. No pupil data: pupil names and team sheets stay in SOCS.</p><p>This demo keeps your changes, layout and theme in your browser's local storage so they survive a refresh. Reset demo clears them. No analytics or tracking.</p></div>
+    <div><h4>Fixtures</h4><button data-a="go" data-v="home">Home</button><button data-a="go" data-v="calendar">Calendar</button><button data-a="go" data-v="find">Find opposition</button><button data-a="go" data-v="requests">Requests</button><button data-a="tour0">Take the tour</button></div>
     <div><h4>Membership</h4><p>By invitation from another member school.</p><button data-a="invite">Invite a school</button><button data-a="signout">Sign out</button></div>
   </div>
 </footer>
@@ -554,6 +478,7 @@ footer button:hover{color:var(--home)}
 .msg.me{background:color-mix(in srgb,var(--home) 13%,var(--card))}
 .msg small{color:var(--mut);display:block;font-size:13px}
 .note{background:var(--soft);border-radius:10px;padding:10px 12px;margin:0}
+.socs{margin:0;padding:10px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--pri) 30%,var(--line));background:color-mix(in srgb,var(--pri) 6%,var(--card));font-size:15px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0f1a14;color:#fff;border-radius:12px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 32px);z-index:50;box-shadow:0 12px 30px rgb(0 0 0/.25);font-size:15px}
 #toast button{background:none;border:1px solid #ffffff59;color:#fff;border-radius:8px;padding:6px 12px;min-height:38px;cursor:pointer;flex:none}
 </style>
@@ -561,7 +486,7 @@ footer button:hover{color:var(--home)}
   <div class="sbox">
     <svg width="56" height="56" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.2 4.6 7.1v11.6c0 9.8 6.5 16.6 15.4 20.1 8.9-3.5 15.4-10.3 15.4-20.1V7.1z" fill="#fff"/><path d="M20 5.2 7.6 9.2v9.5c0 8.1 5.3 13.8 12.4 17z" fill="#2e9b5f"/><path d="M20 5.2l12.4 4v9.5c0 8.1-5.3 13.8-12.4 17z" fill="#2f62b8"/><path d="M13.3 13.8 20 26.6l6.7-12.8" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="9.8" r="2.1" fill="#ff7a2f"/></svg>
     <h1>Sign in to Fixture Exchange</h1>
-    <p class="mut" style="margin:0">Membership is by invitation from another director of sport. In this prototype any details will do.</p>
+    <p class="mut" style="margin:0">Agree fixtures privately with other directors of sport. Membership is by invitation from another member school.</p><p class="note" style="margin:0">This is a demo. Type anything to sign in. Nothing is sent anywhere.</p>
     <label>School email <input id="se" type="email" autocomplete="off"></label>
     <label>Password <input id="sp" type="password" autocomplete="off"></label>
     <button class="b pri" data-a="signin">Sign in</button>
@@ -579,17 +504,20 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let ME='lud';
 const AGES=['U9','U10','U11','U12','U13'],L='ABCDE',SP={Football:0,Rugby:0,Hockey:0,Cricket:0,Netball:0,Lacrosse:0,Tennis:0,Athletics:1,'Cross country':1,Swimming:1,Rowing:1},SPORTS=Object.keys(SP),STD=['Strong','Average','Developing'];
 const SCHOOLS=[
- {id:'lud',name:'Ludgrove',c:'LUD',town:'Wokingham',pitch:'Added by the school',kit:'Navy and light blue',who:'Ben Green',t:{U9:2,U10:3,U11:4,U12:4,U13:4},rel:98,k:['#1b2a4a','#8cc4ec']},
- {id:'ald',name:'Summer Fields',c:'SFD',town:'Oxford',pitch:'Added by the school',kit:'Sample colours',who:'Director of sport',t:{U9:2,U10:3,U11:4,U12:4,U13:4},rel:97,k:['#7a1f3d','#f2c14e']},
- {id:'elm',name:'Elstree',c:'ELS',town:'Woolhampton',pitch:'Added by the school',kit:'Sample colours',who:'Director of sport',t:{U9:2,U10:2,U11:3,U12:3,U13:3},rel:96,k:['#1d4f91','#ffffff']},
- {id:'hol',name:'Lambrook',c:'LAM',town:'Winkfield Row',pitch:'Added by the school',kit:'Sample colours',who:'Director of sport',t:{U9:3,U10:3,U11:4,U12:4,U13:4},rel:99,k:['#c8102e','#ffffff']},
- {id:'nwp',name:'Sunningdale',c:'SUN',town:'Sunningdale',pitch:'Added by the school',kit:'Sample colours',who:'Director of sport',t:{U9:1,U10:2,U11:2,U12:3,U13:3},rel:95,k:['#1d5c3a','#f2c14e']},
- {id:'brk',name:'Papplewick',c:'PAP',town:'Ascot',pitch:'Added by the school',kit:'Sample colours',who:'Director of sport',t:{U9:2,U10:2,U11:3,U12:3,U13:3},rel:94,k:['#5b2a86','#ffffff']},
- {id:'chm',name:'Cheam',c:'CHE',town:'Headley',pitch:'',kit:'',who:'Director of sport',t:{U9:2,U10:3,U11:3,U12:3,U13:3},rel:0,k:['#0b3d91','#ffffff'],guest:1},
- {id:'egh',name:'Eagle House',c:'EGH',town:'Sandhurst',pitch:'',kit:'',who:'Director of sport',t:{U9:2,U10:2,U11:3,U12:3,U13:3},rel:0,k:['#7a1f1f','#f2c14e'],guest:1},
- {id:'hgv',name:'Hall Grove',c:'HGV',town:'Bagshot',pitch:'',kit:'',who:'Director of sport',t:{U9:2,U10:2,U11:2,U12:3,U13:3},rel:0,k:['#1d5c3a','#ffffff'],guest:1}
+ {id:'lud',name:'Ashcombe House',c:'ASH',town:'Hartley Green',pitch:'Added by the school',kit:'Indigo and gold',who:'Ben Green',t:{U9:2,U10:3,U11:4,U12:4,U13:4},resp:1,k:['#2a2f6b','#e8b84a']},
+ {id:'ald',name:'Kingsmead Prep',c:'KMP',town:'Kingsmead',pitch:'Added by the school',kit:'Sample colours',who:'Director of sport',t:{U9:2,U10:3,U11:4,U12:4,U13:4},resp:2,k:['#7a1f3d','#f2c14e']},
+ {id:'elm',name:'Fernleigh Park',c:'FNP',town:'Fernleigh',pitch:'Added by the school',kit:'Sample colours',who:'Director of sport',t:{U9:2,U10:2,U11:3,U12:3,U13:3},resp:1,k:['#1d4f91','#ffffff']},
+ {id:'hol',name:'Holbrook Manor',c:'HBM',town:'Holbrook',pitch:'Added by the school',kit:'Sample colours',who:'Director of sport',t:{U9:3,U10:3,U11:4,U12:4,U13:4},resp:1,k:['#2d6a4f','#f4f1de']},
+ {id:'nwp',name:'Northwold',c:'NWD',town:'Northwold St Mary',pitch:'Added by the school',kit:'Sample colours',who:'Director of sport',t:{U9:1,U10:2,U11:2,U12:3,U13:3},resp:3,k:['#264653','#e9c46a']},
+ {id:'brk',name:'Briarfield',c:'BRF',town:'Briar Common',pitch:'Added by the school',kit:'Sample colours',who:'Director of sport',t:{U9:2,U10:2,U11:3,U12:3,U13:3},resp:2,k:['#5b2a86','#ffffff']},
+ {id:'chm',name:'Ravenscourt Prep',c:'RVC',town:'Ravensbury',pitch:'',kit:'',who:'Director of sport',t:{U9:2,U10:3,U11:3,U12:3,U13:3},resp:0,k:['#0b3d91','#ffffff'],guest:1},
+ {id:'egh',name:'Hazeldene',c:'HZD',town:'Hazel Cross',pitch:'',kit:'',who:'Director of sport',t:{U9:2,U10:2,U11:3,U12:3,U13:3},resp:0,k:['#7a1f1f','#f2c14e'],guest:1},
+ {id:'hgv',name:'Thornfield Hall',c:'TFH',town:'Thornfield',pitch:'',kit:'',who:'Director of sport',t:{U9:2,U10:2,U11:2,U12:3,U13:3},resp:0,k:['#1d5c3a','#ffffff'],guest:1}
 ];
 const sch=id=>SCHOOLS.find(s=>s.id==id),nm=id=>sch(id).name,code=id=>sch(id).c;
+const person=id=>{const w=(sch(id).who||'').trim();return /^director/i.test(w)||!w?null:w};
+const firstName=id=>{const p=person(id);return p?p.split(/\s+/)[0]:''};
+const initials=id=>{const p=person(id);return p?p.split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase():code(id).slice(0,2)};
 const MEMS=()=>SCHOOLS.filter(s=>s.id!=ME&&!s.guest),GUESTS=()=>SCHOOLS.filter(s=>s.guest);
 const KSTY=[['plain','Plain'],['hoops','Hoops'],['stripes','Stripes'],['halves','Halves'],['quarters','Quarters'],['sash','Sash'],['band','Chest band']];
 let kidn=0;
@@ -599,10 +527,10 @@ const kitSvg=(k,s=18)=>{const{st,a,b,sl}=k,id='kc'+(kidn++),body='M8.2 2.5 3 5.4
  return `<svg class="kit" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="${id}"><path d="${body}"/></clipPath></defs><g clip-path="url(#${id})"><rect width="24" height="24" fill="${a}"/>${pat}<path d="M3 5.4l2.2 4.7 2.1-1V6.3zM21 5.4l-2.2 4.7-2.1-1V6.3z" fill="${sv}"/></g><path d="${body}" fill="none" stroke="rgb(0 0 0/.35)" stroke-width=".9" stroke-linejoin="round"/><path d="M9.6 3.2c.6 1 1.4 1.5 2.4 1.5s1.8-.5 2.4-1.5" fill="none" stroke="${b}" stroke-width="1.2"/></svg>`};
 const kitOf=id=>(D&&D.kit&&D.kit[id])||{st:'plain',a:sch(id).k[0],b:sch(id).k[1],sl:'b'};
 const shirt=(id,s=18)=>kitSvg(kitOf(id),s);
-const shirtOld=(id,s=18)=>{const[a,b]=sch(id).k;return `<svg class="kit" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 2.5 3 5.4l2.2 4.7 2.1-1V21.5h9.4V9.1l2.1 1L21 5.4l-5.2-2.9c-.6 1.5-2 2.4-3.8 2.4s-3.2-.9-3.8-2.4z" fill="${a}" stroke="rgb(0 0 0/.35)" stroke-width=".9" stroke-linejoin="round"/><path d="M3 5.4l2.2 4.7 2.1-1V6.3zM21 5.4l-2.2 4.7-2.1-1V6.3z" fill="${b}"/><path d="M9.6 3.2c.6 1 1.4 1.5 2.4 1.5s1.8-.5 2.4-1.5" fill="none" stroke="${b}" stroke-width="1.2"/></svg>`};
 const ICO={Football:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.6l3.3 2.4-1.3 3.9h-4l-1.3-3.9z" fill="currentColor"/><path d="M12 7.6V3.2M15.3 10l4-1.4M14 13.9l2.6 3.6M10 13.9l-2.6 3.6M8.7 10l-4-1.4" stroke="currentColor" stroke-width="1.3"/>',Rugby:'<ellipse cx="12" cy="12" rx="9.6" ry="5.6" transform="rotate(-40 12 12)" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.6 15.4l6.8-6.8M10 11.2l1.2 1.2M11.8 9.4l1.2 1.2M12.2 13l1.2 1.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',Hockey:'<path d="M15.5 2.5 9.6 17.6a2.8 2.8 0 0 1-5.3-1.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="17.5" cy="18.2" r="2.6" fill="currentColor"/>',Netball:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18" fill="none" stroke="currentColor" stroke-width="1.4"/>',Lacrosse:'<path d="M4.5 20.5 13.5 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M13.5 10c-1.6-3.2.4-7 3.8-7 2.8 0 4.3 2.2 3.4 4.5-.9 2.2-4.2 3.6-7.2 2.5z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.2 5.2l4 3M14.8 7.8l3.6-3.4" stroke="currentColor" stroke-width="1"/>',Tennis:'<ellipse cx="14.5" cy="9" rx="5.4" ry="6.6" transform="rotate(40 14.5 9)" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.4 13.8 4 20.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="5.5" cy="6" r="2.3" fill="currentColor"/>',Athletics:'<rect x="2.5" y="5.5" width="19" height="13" rx="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="6.5" y="9" width="11" height="6" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 5.5V9" stroke="currentColor" stroke-width="1.5"/>','Cross country':'<path d="M2 20l6.5-8.5 4 5 3-3.5L22 20z" fill="currentColor"/><path d="M8.5 11.5V3.5l5 2-5 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',Swimming:'<path d="M2 15.5c2.5 0 2.5 1.8 5 1.8s2.5-1.8 5-1.8 2.5 1.8 5 1.8 2.5-1.8 5-1.8M2 20c2.5 0 2.5 1.8 5 1.8S9.5 20 12 20s2.5 1.8 5 1.8S19.5 20 22 20" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="16.5" cy="6.5" r="2.4" fill="currentColor"/><path d="M4.5 12.5l5.5-4.5 4.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',Rowing:'<path d="M4 20 17.5 6.5M20 20 6.5 6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M17.5 6.5 19 2.5l2.6 1.9-1.6 3.6zM6.5 6.5 5 2.5 2.4 4.4 4 8z" fill="currentColor"/>',Cricket:'<path d="M18.3 2.8l2.9 2.9-9.4 9.4-2.9-2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.6 14.4l-5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="6.5" cy="6.5" r="2.6" fill="currentColor"/>'};
 const ico=(sp,s=18)=>`<svg class="ico" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${ICO[sp]||''}</svg>`;
 const pad=n=>String(n).padStart(2,'0');
+const labelStacks=root=>{for(const c of (root||document).querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}};
 const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const toD=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const fmt=k=>toD(k).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
@@ -623,7 +551,7 @@ const termAt=dk=>TERMS.find(t=>dk>=t.from&&dk<=key((d=>(d.setDate(d.getDate()+1)
 const termOf=dk=>termAt(dk)||TERMS[0];
 const kick=(k,sp)=>{const d=toD(k).getDay();return d==6?(sp=='Cricket'?'10:00':'10:30'):d==0?'11:00':(sp=='Cricket'?'14:00':'14:30')};
 
-let D,U={hubLast:{},stack:[],backing:false,view:'home',term:'lent27',sport:'Hockey',find:null,bulk:null,slotPre:null,undo:[],modal:null,out:false};
+let D,U={view:'home',term:'lent27',sport:'Hockey',find:null,bulk:null,slotPre:null,undo:[],modal:null,out:false};
 const T=()=>TERMS.find(t=>t.id==U.term);
 const nid=()=>'x'+(D.n++);
 const blk=(id,dk)=>{const d=tdOf(id,dk);if(d)return dk<d.s||dk>d.e||(dk>=d.hs&&dk<=d.he)||(D.ex[id]||[]).includes(dk);return HALF.includes(dk)||(D.ex[id]||[]).includes(dk)};
@@ -648,10 +576,10 @@ const hostTxt=h=>h==ME?'At '+esc(nm(ME)):'Away at '+esc(nm(h));
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function seed(){
  const R=rng(23);
- D={n:1,fx:[],rq:[],sl:[],posts:[],log:[],teams:{},std:{},past:{},ex:{lud:['2027-05-15'],ald:['2027-03-06'],nwp:['2027-02-24'],hol:['2027-10-02']},fest:[],tpl:[],res:[],invites:[],plays:{},agr:[],onb:{},fdays:[3,6],extra:[],kit:{lud:{st:'plain',a:'#1b2a4a',b:'#8cc4ec',sl:'b'},ald:{st:'hoops',a:'#7a1f3d',b:'#f2c14e',sl:'a'},elm:{st:'halves',a:'#1d4f91',b:'#ffffff',sl:'a'},hol:{st:'stripes',a:'#c8102e',b:'#ffffff',sl:'a'},nwp:{st:'quarters',a:'#1d5c3a',b:'#f2c14e',sl:'a'},brk:{st:'sash',a:'#5b2a86',b:'#ffffff',sl:'a'}},pub:{lent27:'1 Dec 2026'},changes:[],ack:{},notify:{req:true,chg:true,msg:true,slot:false,digest:'weekly',mine:2,auto:0}};
+ D={n:1,fx:[],rq:[],sl:[],posts:[],log:[],teams:{},std:{},past:{},ex:{lud:['2027-05-15'],ald:['2027-03-06'],nwp:['2027-02-24'],hol:['2027-10-02']},fest:[],tpl:[],res:[],invites:[],plays:{},agr:[],onb:{},fdays:[3,6],extra:[],kit:{lud:{st:'band',a:'#2a2f6b',b:'#e8b84a',sl:'a'},ald:{st:'hoops',a:'#7a1f3d',b:'#f2c14e',sl:'a'},elm:{st:'halves',a:'#1d4f91',b:'#ffffff',sl:'a'},hol:{st:'stripes',a:'#2d6a4f',b:'#f4f1de',sl:'a'},nwp:{st:'quarters',a:'#264653',b:'#e9c46a',sl:'a'},brk:{st:'sash',a:'#5b2a86',b:'#ffffff',sl:'a'}},pub:{lent27:'1 Dec 2026'},changes:[],ack:{},notify:{req:true,chg:true,slot:false,digest:'daily',msgm:'unread',mine:2,auto:0}};
  D.tdates={};SCHOOLS.forEach(s=>{D.tdates[s.id]={};TERMS.forEach(t=>D.tdates[s.id][t.id]={s:t.from,e:t.to,hs:t.half[0],he:t.half[1]})});
  Object.assign(D.tdates.elm.lent27,{hs:'2027-02-17',he:'2027-02-20'});D.tdates.ald.lent27.s='2027-01-16';D.tdates.brk.sum27.e='2027-06-12';
- D.chats={hol:[{by:'hol',t:'Mon 7 Dec, 09:12',x:'Morning Ben, would you be able to bring U11 C and D on 13 January as well? We can put out four teams.'},{by:ME,t:'Mon 7 Dec, 10:05',x:'Possibly. I will confirm numbers once our squads are set next week.'},{by:'hol',t:'Mon 7 Dec, 10:20',x:'Thank you, no rush.'}],nwp:[{by:'nwp',t:'Thu 10 Dec, 16:40',x:'We are hosting U13 cross-country relays on 6 February. Would Ludgrove like a place?'}],elm:[{by:ME,t:'Fri 4 Dec, 18:02',x:'Thank you for a well-run afternoon on Wednesday.'},{by:'elm',t:'Fri 4 Dec, 19:15',x:'Our pleasure. We look forward to the Lent term fixtures.'}]};SCHOOLS.forEach(x=>{D.ex[x.id]=D.ex[x.id]||[]});
+ D.chats={hol:[{by:'hol',t:'Mon 7 Dec, 09:12',x:'Morning Ben, would you be able to bring U11 C and D on 13 January as well? We can put out four teams.'},{by:ME,t:'Mon 7 Dec, 10:05',x:'Possibly. I will confirm numbers once our squads are set next week.'},{by:'hol',t:'Mon 7 Dec, 10:20',x:'Thank you, no rush.'}],nwp:[{by:'nwp',t:'Thu 10 Dec, 16:40',x:'We are hosting U13 cross-country relays on 6 February. Would you like a place?'}],elm:[{by:ME,t:'Fri 4 Dec, 18:02',x:'Thank you for a well-run afternoon on Wednesday.'},{by:'elm',t:'Fri 4 Dec, 19:15',x:'Our pleasure. We look forward to the Lent term fixtures.'}]};SCHOOLS.forEach(x=>{D.ex[x.id]=D.ex[x.id]||[]});
  D.chats=Object.fromEntries(Object.entries(D.chats).map(([k,v])=>[pk('lud',k),v]));D.unread={[pk('lud','nwp')+'>lud']:1};
  SCHOOLS.forEach(s=>{D.teams[s.id]={...s.t};D.std[s.id]={};AGES.forEach(a=>D.std[s.id][a]=s.id==ME?(a=='U11'?'Developing':'Average'):STD[Math.floor(R()*3)])});
  const PX={lud:[['Cross country'],['Athletics','Tennis'],[]],elm:[['Cross country'],['Swimming','Tennis'],[]],hol:[['Netball','Lacrosse'],['Athletics','Swimming','Tennis'],['Netball']],ald:[[],['Athletics'],[]],nwp:[['Cross country'],['Rowing','Athletics'],['Rowing']],brk:[['Netball'],['Swimming'],[]]};
@@ -797,9 +725,9 @@ function reqModal(id){const r=D.rq.find(x=>x.id==id);if(!r||r.st!='open')return 
 const onbSteps=()=>[['setup','Complete your school profile','wizard'],['tour','Take the product tour','tour0'],['req','Send your first fixture request','calendar'],['invite','Invite a school you play','invite']];
 
 let XL=null;
-const loadXL=()=>XL||(XL=new Promise((ok,no)=>{if(window.XLSX)return ok(window.XLSX);const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=()=>ok(window.XLSX);s.onerror=()=>{XL=null;no(new Error('load'))};document.head.append(s)}));
-function termBook(X,t){
- const wb=X.utils.book_new(),list=[['Date','Day','Sport','Team','Opponent','Venue','Kick-off','Status']];
+const loadXL=()=>XL||(XL=new Promise((ok,no)=>{if(window.XLSX)return ok(window.XLSX);const s=document.createElement('script');s.src='vendor/xlsx.full.min.js';s.onload=()=>ok(window.XLSX);s.onerror=()=>{XL=null;no(new Error('load'))};document.head.append(s)}));
+function termBook(X,t){ // returns a workbook
+ const wb=X.utils.book_new(),list=[['Date','Day','Sport','Team','Opponent','Venue','Kick-off','Status','Enters in SOCS']];
  t.sports.forEach(sp=>{
   const rows=[];AGES.forEach(age=>lets(ME,age,sp).forEach(l=>rows.push({age,l})));
   const head=['Team',...t.dk.map(k=>fmt(k))],aoa=[[`${nm(ME)} ${sp}, ${t.name}`],[],head];
@@ -814,25 +742,26 @@ function termBook(X,t){
   const ws=X.utils.aoa_to_sheet(aoa);ws['!cols']=[{wch:9},...t.dk.map(()=>({wch:20}))];ws['!freeze']={xSplit:1,ySplit:3};
   X.utils.book_append_sheet(wb,ws,sp.slice(0,31));
  });
- D.fx.filter(f=>mine(f)&&t.dk.includes(f.date)&&t.sports.includes(f.sport)).sort((a,b)=>(a.date+a.sport+a.age+a.letter).localeCompare(b.date+b.sport+b.age+b.letter)).forEach(f=>list.push([f.date,toD(f.date).toLocaleDateString('en-GB',{weekday:'long'}),f.sport,`${f.age} ${f.letter}`,nm(other(f)),f.h==ME?'Home':'Away',f.time,f.st=='off'?`Called off: ${f.why}`:'Confirmed']));
- const wl=X.utils.aoa_to_sheet(list);wl['!cols']=[{wch:12},{wch:11},{wch:13},{wch:8},{wch:18},{wch:8},{wch:9},{wch:26}];
+ D.fx.filter(f=>mine(f)&&t.dk.includes(f.date)&&t.sports.includes(f.sport)).sort((a,b)=>(a.date+a.sport+a.age+a.letter).localeCompare(b.date+b.sport+b.age+b.letter)).forEach(f=>list.push([f.date,toD(f.date).toLocaleDateString('en-GB',{weekday:'long'}),f.sport,`${f.age} ${f.letter}`,nm(other(f)),f.h==ME?'Home':'Away',f.time,f.st=='off'?`Called off: ${f.why}`:'Confirmed',f.h==ME?'You (home)':nm(f.h)]));
+ const wl=X.utils.aoa_to_sheet(list);wl['!cols']=[{wch:12},{wch:11},{wch:13},{wch:8},{wch:18},{wch:8},{wch:9},{wch:26},{wch:18}];
  X.utils.book_append_sheet(wb,wl,'All fixtures');
- return X.write(wb,{bookType:'xlsx',type:'array'});
+ return wb;
 }
 async function dlTerm(){
- let dl=U.dl;if(!dl){try{dl=await window.claude?.use?.('downloads')}catch(e){}if(dl)U.dl=dl}if(!dl)return toast('Downloading is not available in this view. Open the page on claude.ai while signed in');
  let X;try{X=await loadXL()}catch(e){return toast('Could not prepare the spreadsheet. Check your connection and try again')}
- const t=T(),buf=termBook(X,t);
- try{await dl.save({filename:`${nm(ME)} fixtures ${t.name}.xlsx`,data:buf});toast(`${t.name} downloaded`)}
- catch(e){const c=e&&e.code;if(c=='declined')return;toast(c=='host_unavailable'?'Open this page in a browser or on a computer to download':c=='rate_limited'?'A download is already waiting for your answer':'Download not available here')}
+ const t=T(),wb=termBook(X,t),filename=`${nm(ME)} fixtures ${t.name}.xlsx`;
+ let dl=U.dl;if(!dl&&window.claude?.use){try{dl=await window.claude.use('downloads')}catch(e){}if(dl)U.dl=dl}
+ if(dl){try{await dl.save({filename,data:X.write(wb,{bookType:'xlsx',type:'array'})});return toast(`${t.name} downloaded`)}catch(e){const c=e&&e.code;if(c=='declined')return;if(c=='rate_limited')return toast('A download is already waiting for your answer')}}
+ try{X.writeFile(wb,filename);toast(`${t.name} downloaded`)}catch(e){toast('Download not available in this browser')}
 }
-const dlBtn=(cls)=>true?`<button class="b ${cls||''}" data-a="dlterm"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download term (Excel)</button>`:'';
+const dlBtn=(cls)=>`<button class="b ${cls||''}" data-a="dlterm"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download term (Excel)</button>`;
 const HSTY=[['fresh','Light'],['navy','Navy'],['kit','School colours']];
 const getHS=()=>{try{return localStorage.getItem('fxHome')||'fresh'}catch(e){return 'fresh'}};
 
 /* ---------- search ---------- */
 const PAGES=[['home','Home'],['calendar','Calendar'],['find','Find opposition'],['slots','Fixtures wanted'],['requests','Requests'],['planner','Plan ahead'],['festivals','Festivals'],['templates','Copy last season'],['ledger','Home and away'],['board','Noticeboard'],['resources',"Directors' resources"],['schools','Member schools'],['messages','Messages'],['my-school','Your school, kit and term dates'],['notifications','Email settings and reminders']];
-function searchModal(){openM(`<h2>Search</h2><input id="sq" class="full" placeholder="A school, team (U11 B), date (13 Jan) or page" autocomplete="off"><div id="sr" class="sr">${searchRes('')}</div>`,null,'spal');setTimeout(()=>{const i=$('#sq');i&&i.focus()},30)}
+function searchModal(){openM(`<h2 id="sqh">Search</h2><input id="sq" class="full" role="combobox" aria-expanded="true" aria-controls="sr" aria-autocomplete="list" aria-labelledby="sqh" placeholder="A school, team (U11 B), date (13 Jan) or page" autocomplete="off"><p id="sqn" class="vh" aria-live="polite"></p><div id="sr" class="sr" role="listbox" aria-label="Results">${searchRes('')}</div>`,null,'spal');setTimeout(()=>{const i=$('#sq');i&&i.focus()},30)}
+const srCount=()=>{const n=document.querySelectorAll('#sr button').length;const p=$('#sqn');if(p)p.textContent=n?`${n} result${n==1?'':'s'}. Use the down arrow to choose.`:'No results'};
 function searchRes(q){
  q=q.trim().toLowerCase();const toks=q.split(/\s+/).filter(Boolean),has=s=>toks.every(t=>s.toLowerCase().includes(t));
  const grp=(t,items)=>items.length?`<h4>${t}</h4>${items.join('')}`:'';
@@ -901,25 +830,12 @@ function wzSave(step){const me=sch(ME);
 const tdOf=(id,dk)=>{const t=termAt(dk);return t&&D.tdates&&D.tdates[id]?D.tdates[id][t.id]:null};
 function blkWhy(id,dk){const d=tdOf(id,dk);if(d){if(dk<d.s)return 'Before term';if(dk>d.e)return 'After term';if(dk>=d.hs&&dk<=d.he)return 'Half term'}else if(HALF.includes(dk))return 'Half term';return (D.ex[id]||[]).includes(dk)?'Exeat':''}
 /* ---------- messages ---------- */
-const REPLIES=['Thanks, Ben. I will check with our coaches and come back to you today.','Understood. I will confirm by the end of the week.','That works for us. I will update SOCS accordingly.','Thank you for letting me know.','Noted. I will speak to the U11 coaches and reply tomorrow.'];
 const QUICK=['Could we move kick-off to 14:45?','Could you confirm your team numbers?','Our coach will arrive by 13:45.','Is the fixture still on given the weather?'];
 const pk=(a,b)=>[a,b].sort().join('|');
 const chatOf=o=>(D.chats||{})[pk(ME,o)]||[];
 const unreadOf=o=>(D.unread||{})[pk(ME,o)+'>'+ME]||0;
 const markRead=o=>{D.unread=D.unread||{};D.unread[pk(ME,o)+'>'+ME]=0};
 const unreadN=()=>Object.entries(D.unread||{}).filter(([k])=>k.endsWith('>'+ME)).reduce((a,[,v])=>a+v,0);
-function vChat(){
- const ids=MEMS().map(s=>s.id).sort((a,b)=>(chatOf(b).length>0)-(chatOf(a).length>0)),cur=U.chat;
- const list=ids.map(id=>{const m=chatOf(id),l=m[m.length-1],u=unreadOf(id);return `<button class="cl${cur==id?' on':''}" data-a="chat" data-id="${id}">${shirt(id,30)}<span class="cn"><b>${esc(nm(id))}</b><small>${l?esc((l.by==ME?'You: ':'')+l.x).slice(0,64):'No messages yet'}</small></span><span class="cm">${l?`<small>${esc(l.t.split(',')[0])}</small>`:''}${u?`<em class="badge">${u}</em>`:''}</span></button>`}).join('');
- const th=cur?chatOf(cur):[];
- const thread=cur?`<div class="ch-h"><button class="lnk cback" data-a="chat" data-id="">All conversations</button>${shirt(cur,34)}<div><b>${esc(nm(cur))}</b><small>${esc(sch(cur).who)} · ${esc(sch(cur).town)}</small></div><span style="flex:1"></span><button class="b sm" data-a="spsch" data-id="${cur}">School details</button><button class="b sm" data-a="spask" data-id="${cur}">Send fixture request</button></div>
-  <div class="cthread">${th.map(m=>`<div class="bub${m.by==ME?' me':''}"><p>${esc(m.x)}</p><small>${m.by==ME?'You':esc(nm(m.by))} · ${esc(m.t)}${m.auto?' · sample reply':''}${m.sys?' · automatic update':''}${m.by==ME&&!m.auto?` · ✉ emailed to ${esc(dirN(cur))} if unread after an hour`:''}</small></div>`).join('')||`<p class="mut" style="text-align:center;margin:auto">Start a conversation with ${esc(nm(cur))}'s director of sport.</p>`}</div>
-  <div class="cq">${QUICK.map(q=>`<button class="chip" data-a="cquick" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
-  <div class="cin"><textarea id="cmsg" rows="2" placeholder="Message ${esc(nm(cur))}"></textarea><button class="b pri" data-a="csend" data-id="${cur}">Send</button></div>`
- :`<div class="cempty"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><p>Select a school to message its director of sport.</p></div>`;
- return `<section class="top"><div><h1>Messages</h1><p class="mut">Direct messages with other directors of sport. Messages about a specific fixture are kept on that fixture.</p></div></section>
- <div class="chat${cur?' open':''}"><div class="clist"><p class="mut" style="margin:4px 8px 8px;font-size:13.5px">Sample conversations</p>${list}</div><div class="cpane">${thread}</div></div>`;
-}
 function addExtra(v){if(!v){toast('Choose a date');return false}if(!termAt(v)){toast('That date is outside the terms shown');return false}if(T().dk.includes(v)&&!(D.extra||[]).includes(v)&&D.fdays.includes(toD(v).getDay())){toast(`${fmt(v)} is already a fixture day`);return false}if((D.extra||[]).includes(v)){toast('Already added');return false}act(`${fmtY(v).replace(',','')} added as a fixture date`,()=>{D.extra=[...(D.extra||[]),v]});return true}
 function switchTo(id){if(!sch(id)||sch(id).guest)return;closeM();U.tested=true;ME=id;U.chat=null;U.find=null;U.bulk=null;U.slotPre=null;U.layout=null;if(!T().sports.includes(U.sport))U.sport=T().sports[0];render();scrollTo(0,0);const nr=newsR();toast(`Now viewing as ${nm(id)}${nr.length?`. ${nr.length} new repl${nr.length>1?'ies':'y'} to your requests`:''}`)}
 function sendChat(id,x){x=(x||'').trim();if(!x)return;const k=pk(ME,id),me=ME;(D.chats[k]=D.chats[k]||[]).push({by:ME,t:'Just now',x});D.unread[k+'>'+id]=(D.unread[k+'>'+id]||0)+1;const t=$('#cmsg');if(t)t.value='';if(U.draft)U.draft[id]='';render();
@@ -941,9 +857,8 @@ function packSlots(pairs,pitches,len,start){const out=[];let left=pairs.slice(),
   slot.forEach((g,j)=>out.push({tm:mh(t),p:j+1,a:g[0],b:g[1]}));left=left.filter(g=>!slot.includes(g));t+=len+5}
  return out}
 function clashes(f){const c=new Set();const by={};f.sched.forEach((g,i)=>{(by[g.tm]=by[g.tm]||[]).push(i)});Object.values(by).forEach(ix=>{const seen={};ix.forEach(i=>{const g=f.sched[i];[g.a,g.b].forEach(t=>{if(seen[t]!=null){c.add(i);c.add(seen[t])}else seen[t]=i})})});return c}
-function lastFor(f,id){const l=f.sched.filter(g=>g.a==id||g.b==id).map(g=>hm(g.tm));return l.length?mh(Math.max(...l)+(f.len||12)):''}
 function schTable(f,edit){const c=edit?clashes(f):new Set(),n=f.sched.length;
- return `<table class="t"><thead><tr><th>Time</th><th>Pitch</th><th>Match</th>${edit?'<th style="text-align:right">Move</th>':''}</tr></thead><tbody>${f.sched.map((g,i)=>`<tr${c.has(i)?' style="background:#fdecea"':''}><td>${g.tm}</td><td>${g.p}</td><td>${esc(nm(g.a))} v ${esc(nm(g.b))}${c.has(i)?' <span style="color:#b42318;font-size:13px">· team playing twice at once</span>':''}</td>${edit?`<td style="text-align:right;white-space:nowrap"><button class="b sm" data-a="fmv" data-id="${f.id}" data-v="${i}" data-d="-1"${i?'':' disabled'} aria-label="Move earlier" title="Move earlier" style="padding:5px 10px">↑</button> <button class="b sm" data-a="fmv" data-id="${f.id}" data-v="${i}" data-d="1"${i<n-1?'':' disabled'} aria-label="Move later" title="Move later" style="padding:5px 10px">↓</button></td>`:''}</tr>`).join('')}</tbody></table>`}
+ return `<table class="t"><thead><tr><th>Time</th><th>Pitch</th><th>Match</th>${edit?'<th style="text-align:right">Move</th>':''}</tr></thead><tbody>${f.sched.map((g,i)=>`<tr${c.has(i)?' class="clash"':''}><td>${g.tm}</td><td>${g.p}</td><td>${esc(nm(g.a))} v ${esc(nm(g.b))}${c.has(i)?' <span class="bad" style="font-size:13px">· team playing twice at once</span>':''}</td>${edit?`<td style="text-align:right;white-space:nowrap"><button class="b sm" data-a="fmv" data-id="${f.id}" data-v="${i}" data-d="-1"${i?'':' disabled'} aria-label="Move earlier" title="Move earlier" style="padding:5px 10px">↑</button> <button class="b sm" data-a="fmv" data-id="${f.id}" data-v="${i}" data-d="1"${i<n-1?'':' disabled'} aria-label="Move later" title="Move later" style="padding:5px 10px">↓</button></td>`:''}</tr>`).join('')}</tbody></table>`}
 function fManage(id){const f=FE(id);if(!f)return closeM();const n=f.entries.length,others=MEMS().filter(s=>s.id!=ME&&!f.entries.includes(s.id));
  const bad=f.entries.filter(e=>blk(e,f.date));
  openM(`<h2>${ico(f.sport,22)} ${esc(f.title)}</h2>
@@ -970,11 +885,11 @@ function fManage(id){const f=FE(id);if(!f)return closeM();const n=f.entries.leng
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="b" data-a="fgen" data-id="${f.id}"${n?'':' disabled'}>${f.sched?'Shuffle and rebuild':'Create running order'}</button>${f.sched?`<button class="b pri" data-a="fsend" data-id="${f.id}">Send to entrants</button>`:''}</div>
   ${f.sched?`<p class="mut" style="margin:10px 0 4px">Use the arrows to swap a match with the one next to it. The times and pitches stay where they are.</p>
   <div id="fschw" style="max-height:340px;overflow:auto">${schTable(f,true)}</div>
-  ${clashes(f).size?`<p style="color:#b42318;margin:6px 0 0">A team is down to play twice at the same time. Move one of the highlighted matches, or click Tidy up.</p><button class="b sm" data-a="ftidy" data-id="${f.id}">Tidy up</button>`:''}<p class="mut" style="margin:6px 0 0">Finishes at about ${(()=>{const l=f.sched[f.sched.length-1],[h,m]=l.tm.split(':').map(Number),t=h*60+m+(f.len||12);return `${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`})()}.</p>`:''}</div>
+  ${clashes(f).size?`<p class="bad" style="margin:6px 0 0">A team is down to play twice at the same time. Move one of the highlighted matches, or click Tidy up.</p><button class="b sm" data-a="ftidy" data-id="${f.id}">Tidy up</button>`:''}<p class="mut" style="margin:6px 0 0">Finishes at about ${(()=>{const l=f.sched[f.sched.length-1],[h,m]=l.tm.split(':').map(Number),t=h*60+m+(f.len||12);return `${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`})()}.</p>`:''}</div>
 
  <div class="panel" style="display:block"><h3>Cancel festival</h3><p class="mut" style="margin:0 0 8px">Removes it from everyone's calendar and tells each entrant.</p>
   <label class="full">Reason <input id="fwhy" class="full" placeholder="For example, pitches waterlogged"></label>
-  <button class="b" style="margin-top:8px;color:#b42318;border-color:#f0c4c0" data-a="fcan" data-id="${f.id}">Cancel festival</button></div>`}`,()=>fManage(id),'dr')}
+  <button class="b warnb" style="margin-top:8px" data-a="fcan" data-id="${f.id}">Cancel festival</button></div>`}`,()=>fManage(id),'dr')}
 const CHATI='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>';
 function renderDock(){
  const d=$('#dock');if(!d)return;const u=unreadN();
@@ -989,7 +904,8 @@ function renderDock(){
  else{const th=chatOf(cur);
   body=`<div class="cthread">${th.map(m=>`<div class="bub${m.by==ME?' me':''}"><p>${esc(m.x)}</p><small>${m.by==ME?'You':esc(nm(m.by))} · ${esc(m.t)}${m.auto?' · sample reply':''}${m.sys?' · automatic update':''}${m.by==ME&&!m.auto?` · ✉ emailed to ${esc(dirN(cur))} if unread after an hour`:''}</small></div>`).join('')||`<p class="mut" style="text-align:center;margin:auto">Start a conversation with ${esc(nm(cur))}.</p>`}</div>
   <div class="cq">${QUICK.map(q=>`<button class="chip" data-a="cquick" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
-  <div class="cin"><textarea id="cmsg" rows="2" placeholder="Write a message"></textarea><button class="b pri" data-a="csend" data-id="${cur}">Send</button></div>
+  <div class="cin"><textarea id="cmsg" rows="2" placeholder="Write a message" aria-label="Message to ${esc(nm(cur))}"></textarea><button class="b pri" data-a="csend" data-id="${cur}">Send</button></div>
+  <p class="mut dnote" style="margin:0 14px 6px">Please do not share pupils' personal information here. Raise safeguarding concerns through your school's own channels.</p>
   <div class="dlinks"><button class="lnk" data-a="spsch" data-id="${cur}">School details</button><button class="lnk" data-a="spask" data-id="${cur}">Send fixture request</button></div>`}
  d.innerHTML=head+body;
  const t2=$('#cmsg');if(t2&&U.draft&&U.draft[cur])t2.value=U.draft[cur];
@@ -1009,7 +925,7 @@ function vCal(){
  ${pubBar()}
  <div class="calbar"><div class="key" aria-label="Key"><span><i class="c hm"></i>Home</span><span><i class="c aw"></i>Away</span><span><i class="c pc"></i>Provisional</span><span><i class="c pd"></i>Request</span><span><i class="c fr"></i>Available</span></div><div class="row"><button class="b sm" data-a="xadd">+ Add a fixture date</button>${dlBtn('sm')}</div></div>
  <div class="box scroll grid"><table><thead><tr><th></th>${T().dk.map(dk=>`<th${(D.extra||[]).includes(dk)?' class="xo"':''}><button class="dh" data-a="day" data-dk="${dk}">${toD(dk).toLocaleDateString('en-GB',{weekday:'short'})}<br>${toD(dk).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</button></th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>
- <details class="more"><summary>More for this term</summary><div class="mbody"><div class="row">${dlBtn()}<button class="b" data-a="socs">Copy ${sp.toLowerCase()} fixtures for SOCS</button><button class="b" data-a="go" data-v="templates">Copy last season</button><button class="b" data-a="go" data-v="planner">Plan ahead</button></div><p class="mut" style="margin:0">To cancel all fixtures on a date (for example, for weather), select the date at the top of the calendar.</p></div></details>`;
+ <details class="more"><summary>More for this term</summary><div class="mbody"><div class="row">${dlBtn()}<button class="b" data-a="socs">Copy home ${sp.toLowerCase()} fixtures for SOCS</button><button class="b" data-a="go" data-v="templates">Copy last season</button><button class="b" data-a="go" data-v="planner">Plan ahead</button></div><p class="mut" style="margin:0">To cancel all fixtures on a date (for example, for weather), select the date at the top of the calendar.</p></div></details>`;
 }
 const modeSeg=()=>`<div class="seg big" role="group" aria-label="How to search"><button data-a="fmode" data-m="age" aria-pressed="${U.fmode!='school'}">By age group</button><button data-a="fmode" data-m="school" aria-pressed="${U.fmode=='school'}">By school, all age groups</button></div>`;
 function vFind(){
@@ -1023,7 +939,7 @@ function vFind(){
  const myFree=lets(ME,age,sp).filter(l=>free(ME,sp,dk,age,l));
  const cards=ok.map(({s,m})=>{const h=sug(s.id,sp),b=bal(s.id,sp),more=AGES.filter(a=>a!=age).map(a=>({a,m:match(s.id,sp,dk,a)})).filter(x=>x.m.length);
   return `<article class="card"><header><h3>${shirt(s.id,24)}${esc(s.name)}</h3><span class="mut">${esc(s.town)}</span></header>
-  <p class="mut">Their ${age}s: ${D.std[s.id][age].toLowerCase()} standard · Fixtures kept last year: ${s.rel}% (sample figures)</p>
+  <p class="mut">Their ${age}s: ${D.std[s.id][age].toLowerCase()} standard (their own rating) · ${respTxt(s.id)}</p>
   <div class="fsec"><p class="fl">Teams and venue</p><div class="row">${m.map(l=>`<span class="tm"><label class="chk sm2 nb"><input type="checkbox" name="l-${s.id}" value="${age}|${l}" checked> ${age} ${l}</label>${vtog(s.id,h)}</span>`).join('')}</div>
   <p class="mut">Suggested venue: <b class="acc">${h==ME?'home':'away'}</b> (${b.h} home, ${b.a} away to date). ${vall('.card')}</p></div>
   ${more.length?`<div class="fsec"><p class="fl">Include other age groups</p><div class="row">${more.map(x=>x.m.map(l=>`<span class="tm"><label class="chk sm2 nb"><input type="checkbox" name="l-${s.id}" value="${x.a}|${l}"> ${x.a} ${l}</label>${vtog(s.id,h)}</span>`).join('')).join('')}</div></div>`:''}
@@ -1047,6 +963,8 @@ function findSchool(){
  <div class="row" style="padding:8px 4px 4px"><button class="b pri" data-a="bsend">Send request for selected teams</button><span class="mut">Suggested venue: <b class="acc">${h==ME?'home':'away'}</b>. Choose Home or Away for each team to mix venues. ${vall('.box')}</span></div>
  </div>`}`;
 }
+const respTxt=id=>`Usually replies within ${sch(id).resp} day${sch(id).resp==1?'':'s'} (sample)`;
+const cxTxt=id=>{const t=T(),n=D.fx.filter(f=>f.st=='off'&&(f.h==id||f.a==id)&&t.dk.includes(f.date)),w=[...new Set(n.map(f=>f.why.toLowerCase()))];return `Cancellations this term: ${new Set(n.map(f=>f.date+f.h+f.a)).size}${w.length?' ('+w.join(', ')+')':''}`};
 const venTxt=s=>s.venue=='home'?'At '+esc(nm(s.by)):s.venue=='away'?esc(nm(s.by))+' will travel':'Home or away';
 function vGaps(){
  const sp=U.sport;
@@ -1071,9 +989,6 @@ function postGap(p){const sp=U.sport;if(!p){const g=gaps(sp)[0];p=g?{dk:g.dk,age
  <label class="full">Note <input id="snote" placeholder="Optional"></label>
  <button class="b pri" data-a="post">Advertise date</button>`,null,'dr')}
 function season(){const t=T(),on=D.fx.filter(f=>f.st=='on'&&mine(f)&&t.dk.includes(f.date)&&t.sports.includes(f.sport));const days=t.dk.filter(k=>!blk(ME,k)).length;const cap=AGES.reduce((a,g)=>a+Math.max(0,...t.sports.map(sp=>lets(ME,g,sp).length)),0)||1;return{on,cap,pct:Math.round(on.length/(cap*days)*100)}}
-const cup=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10V8a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 5H4.2v1.3A3.7 3.7 0 0 0 7.6 10M17 5h2.8v1.3A3.7 3.7 0 0 1 16.4 10" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 13v3.5" stroke="currentColor" stroke-width="2"/><path d="M8.5 20.5h7l-.8-3.5H9.3z" fill="currentColor"/></svg>`;
-const ring=p=>`<svg width="66" height="66" viewBox="0 0 66 66" aria-hidden="true"><circle cx="33" cy="33" r="27" fill="none" style="stroke:var(--rt)" stroke-width="8"/><circle cx="33" cy="33" r="27" fill="none" style="stroke:var(--rf)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(2*Math.PI*27*Math.min(p,100)/100).toFixed(1)} 999" transform="rotate(-90 33 33)"/></svg>`;
-const PATTERN=sps=>{const pos=[[96,12,70,-12],[50,88,52,14],[42,8,40,-24],[97,92,48,20],[3,92,34,8],[57,42,30,30],[28,96,30,-6]];return `<div class="pat" aria-hidden="true">${pos.map((p,i)=>`<span style="left:${p[0]}%;top:${p[1]}%;transform:translate(-50%,-50%) rotate(${p[3]}deg)">${ico(sps[i%sps.length],p[2])}</span>`).join('')}</div>`};
 function tgFree(){const t=T();let n=0;AGES.forEach(a=>{const cap=Math.max(0,...t.sports.map(sp=>lets(ME,a,sp).length));if(!cap)return;t.dk.forEach(k=>{if(blk(ME,k))return;const on=D.fx.filter(f=>f.st=='on'&&mine(f)&&f.date==k&&f.age==a).length,q=D.rq.filter(r=>r.st=='open'&&(r.from==ME||r.to==ME)&&r.date==k).reduce((s,r)=>s+r.teams.filter(x=>x.age==a).length,0);n+=Math.max(0,cap-on-q)})});return n}
 function termGlance(){const t=T(),days=t.dk,today=key(new Date());
  const capA=a=>Math.max(0,...t.sports.map(sp=>lets(ME,a,sp).length));
@@ -1090,38 +1005,6 @@ function termGlance(){const t=T(),days=t.dk,today=key(new Date());
  <div class="tgw"><table class="tgt"><thead><tr><th></th>${months.map(m=>`<th colspan="${m.n}" class="tgm">${m.m}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
  <div class="tgl"><span><i class="tg l0"></i>None</span><span><i class="tg l2"></i>Some</span><span><i class="tg l4"></i>All teams playing</span><span><i class="tg l0 q"></i>Asked</span><span><i class="tg bk"></i>No fixtures</span></div>
  <div class="tgs"><div><b>${pct}%</b><span>of team dates booked</span></div><div><b>${home}<small> / </small>${away}</b><span>home / away</span></div><div><b>${gap&&gap[1]?gap[0]:'None'}</b><span>${gap&&gap[1]?`most free dates (${gap[1]})`:'no gaps left'}</span></div><div><b>${nextFree?fmt(nextFree).replace(/^\w+, /,''):'–'}</b><span>next date with a free team</span></div></div>`}
-function matchDay(){const t=T(),today=key(new Date()),days=t.dk.filter(k=>!blk(ME,k));if(!days.length)return '<p class="cap">No fixture days this term.</p>';
- let i0=days.findIndex(k=>k>=today);if(i0<0)i0=0;let i=Math.max(0,Math.min(days.length-1,i0+(U.md||0)));U.md=i-i0;const dk=days[i];
- const sps=t.sports.filter(sp=>AGES.some(a=>lets(ME,a,sp).length));
- const used=sps.filter(sp=>D.fx.some(f=>f.st=='on'&&mine(f)&&f.date==dk&&f.sport==sp));
- let sp=U.hsp&&sps.includes(U.hsp)?U.hsp:(used[0]||sps[0]);
- let tot=0,on=0,home=0,pend=0;const rows=AGES.map(a=>{const ls=lets(ME,a,sp);if(!ls.length)return '';return `<tr><th>${a}</th>${ls.map(l=>{tot++;const f=fxAt(ME,sp,dk,a,l);if(f){on++;if(f.h==ME)home++}else if(rqAt(ME,sp,dk,a,l))pend++;return `<td>${cell(sp,dk,a,l).replace('data-a="quick"',`data-a="hquick" data-sp="${sp}"`)}</td>`}).join('')}</tr>`}).join('');
- const free=tot-on-pend;
- return `<div class="wkt"><div><b>${toD(dk).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</b><span>${i==i0?'Next match day':'Match day'} · ${sp}</span></div><div class="wkn2"><button class="b sm" data-a="mdm" data-v="-1"${i?'':' disabled'} aria-label="Previous match day">‹</button><button class="b sm" data-a="mdm" data-v="0"${i==i0?' disabled':''}>Next</button><button class="b sm" data-a="mdm" data-v="1"${i<days.length-1?'':' disabled'} aria-label="Following match day">›</button></div></div>
- ${sps.length>1?`<div class="chips">${sps.map(x=>`<button class="chip${x==sp?' on':''}" data-a="hsp" data-v="${x}">${ico(x,14)} ${x}${used.includes(x)?'':' <span style="opacity:.6">· none</span>'}</button>`).join('')}</div>`:''}
- <div class="mdg"><table><tbody>${rows}</tbody></table></div>
- <div class="mdbar" role="img" aria-label="${on} of ${tot} teams have a fixture"><i class="h" style="width:${home/tot*100}%"></i><i class="a" style="width:${(on-home)/tot*100}%"></i><i class="p" style="width:${pend/tot*100}%"></i></div>
- <p class="cap"><b>${on} of ${tot}</b> ${sp.toLowerCase()} teams have a fixture: <span class="wkk h"></span>${home} home <span class="wkk a"></span>${on-home} away${pend?` <span class="wkk p"></span>${pend} asked`:''}${free?`. <b>${free} free</b>: select a free square to find opposition.`:'. Every team is playing.'}</p>`}
-function weekAhead(){const t=T(),today=key(new Date()),start0=t.dk.find(k=>k>=today&&!blk(ME,k))||t.dk[0];
- const mon=k=>{const d=toD(k);d.setDate(d.getDate()-((d.getDay()+6)%7));return key(d)};
- const first=mon(start0),last=mon(t.dk[t.dk.length-1]);let off=U.wk||0;
- const d0=toD(first);d0.setDate(d0.getDate()+7*off);let ws=key(d0);if(ws>last){U.wk=off=Math.round((toD(last)-toD(first))/6048e5);ws=last}if(ws<mon(t.dk[0])){ws=mon(t.dk[0])}
- const days=[...Array(7)].map((_,i)=>{const d=toD(ws);d.setDate(d.getDate()+i);return key(d)});
- const canPrev=ws>mon(t.dk[0]),canNext=ws<last;
- let totT=0,totH=0,totA=0;
- const cols=days.map(k=>{const b=blk(ME,k),fx=D.fx.filter(f=>f.st=='on'&&mine(f)&&f.date==k),off_=D.fx.filter(f=>f.st=='off'&&mine(f)&&f.date==k),rq=D.rq.filter(r=>r.st=='open'&&(r.from==ME||r.to==ME)&&r.date==k),fe=D.fest.filter(f=>f.st!='off'&&f.date==k&&(f.host==ME||f.entries.includes(ME)));
-  const grp=[...new Set(fx.map(f=>f.sport+'|'+other(f)))].map(x=>{const[sp,o]=x.split('|'),g=fx.filter(f=>f.sport==sp&&other(f)==o),h=g[0].h==ME;totT+=g.length;h?totH+=g.length:totA+=g.length;
-   return `<button class="wkf ${h?'h':'a'}" data-a="fx" data-id="${g[0].id}" title="${esc(nm(o))}, ${sp}: ${tl(g.map(f=>({age:f.age,l:f.letter})))} (${h?'home':'away'})"><span class="wkr">${shirt(o,16)}<b>${esc(sch(o).c||nm(o))}</b>${ico(sp,13)}</span><small>${g.length} team${g.length>1?'s':''} ${h?'home':'away'}</small></button>`}).join('');
-  const extra=fe.map(f=>`<button class="wkf fe" data-a="go" data-v="festivals" title="${esc(f.title)}">${ico(f.sport,14)}<span><b>Festival</b> <small>${esc(f.age)} ${f.host==ME?'· hosting':'at '+esc(sch(f.host).c)}</small></span></button>`).join('')
-   +(rq.length?`<button class="wkf pd" data-a="go" data-v="requests"><span><b>${rq.length} pending</b><small>request${rq.length>1?'s':''}</small></span></button>`:'')
-   +(off_.length?`<div class="wkf off"><span><b>Called off</b><small>${off_.length} team${off_.length>1?'s':''}</small></span></div>`:'');
-  const dt=toD(k),we=k==today;
-  return `<div class="wkd${b?' wkx':''}${!grp&&!extra&&!b?' empty':''}${we?' tod':''}"><div class="wkh"><b>${dt.toLocaleDateString('en-GB',{weekday:'short'})}</b><span>${dt.getDate()}</span></div>${b?`<p class="wkn">${esc(blkWhy(ME,k)||'No fixtures')}</p>`:grp+extra||'<p class="wkn">–</p>'}</div>`}).join('');
- const a=toD(days[0]),z=toD(days[6]);
- const fr=days.map(k=>{const busy=!blk(ME,k)&&(D.fx.some(f=>f.st!='x'&&mine(f)&&f.date==k)||D.rq.some(r=>r.st=='open'&&(r.from==ME||r.to==ME)&&r.date==k)||D.fest.some(f=>f.st!='off'&&f.date==k&&(f.host==ME||f.entries.includes(ME))));return busy?'minmax(92px,2.2fr)':'minmax(30px,.7fr)'}).join(' ');
- return `<div class="wkt"><div><b>Week ahead</b><span>${a.getDate()} ${a.toLocaleDateString('en-GB',{month:'short'})} to ${z.getDate()} ${z.toLocaleDateString('en-GB',{month:'short'})}</span></div><div class="wkn2"><button class="b sm" data-a="wkm" data-v="-1"${canPrev?'':' disabled'} aria-label="Previous week">‹</button><button class="b sm" data-a="wkm" data-v="0"${off?'':' disabled'}>This week</button><button class="b sm" data-a="wkm" data-v="1"${canNext?'':' disabled'} aria-label="Next week">›</button></div></div>
- <div class="wkg" style="grid-template-columns:${fr}">${cols}</div>
- <p class="cap">${totT?`<b>${totT}</b> team fixtures this week: <span class="wkk h"></span>${totH} at home, <span class="wkk a"></span>${totA} away. Select a fixture to open it.`:'No fixtures booked this week.'}</p>`}
 function vHome(){
  const t=T(),{on,cap,pct}=season();
  const per=k=>on.filter(f=>f.date==k).length;
@@ -1131,7 +1014,6 @@ function vHome(){
  const next=t.dk.find(k=>!blk(ME,k)&&per(k));
  const nx=on.filter(f=>f.date==next).sort((a,b)=>(a.sport+a.age+a.letter).localeCompare(b.sport+b.age+b.letter));
  const hr=new Date().getHours(),greet=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
- const cov=t.dk.map(k=>blk(ME,k)?`<div class="cv bk" title="${fmt(k)}: no fixtures"><div class="tr"></div><span>${toD(k).getDate()}</span></div>`:`<div class="cv" title="${fmt(k)}: ${per(k)} of ${cap} team slots booked"><div class="tr"><i style="height:${Math.round(per(k)/cap*100)}%"></i></div><span>${toD(k).getDate()}</span></div>`).join('');
  const att=[
   ...newsR().map(r=>r.st=='accepted'?{d:' g',t:`${shirt(r.to,18)}${esc(nm(r.to))} accepted your request`,s:`${tl(r.teams)} ${r.sport} · ${fmt(r.date)} · now in your calendar`,b:`<button class="b pri sm" data-a="rqcal" data-id="${r.id}">View in calendar</button><button class="b sm" data-a="rqok" data-id="${r.id}">OK</button>`}
    :{d:' m',t:`${shirt(r.to,18)}${esc(nm(r.to))} declined your request`,s:`${tl(r.teams)} ${r.sport} · ${fmt(r.date)}${r.why?' · '+esc(r.why):''}`,b:`<button class="b pri sm" data-a="go" data-v="find">Find another school</button><button class="b sm" data-a="rqok" data-id="${r.id}">OK</button>`}),
@@ -1151,10 +1033,10 @@ function vHome(){
  const checklist=(()=>{const o=D.onb||{};if(o.hide)return '';const st=onbSteps(),n=st.filter(x=>o[x[0]]).length;if(n==st.length)return '';return `<section class="box gs"><div class="bh"><h2>Set-up checklist</h2><span class="mut">${n} of ${st.length} complete</span></div><div class="meter"><i style="width:${n/st.length*100}%"></i></div><ol class="gsl">${st.map(([k,t,v])=>`<li class="${o[k]?'done':''}"><span class="tick">${o[k]?'✓':''}</span><span>${t}</span>${o[k]?'':`<button class="b sm" data-a="${['invite','wizard','tour0'].includes(v)?v:'go'}" data-v="${v}">Start</button>`}</li>`).join('')}</ol><button class="lnk" data-a="onbx">Dismiss</button></section>`})();
  const W={
  welcome:`<section class="hero ${hs}" style="--k1:${kk.a};--k2:${kk.b}"><div class="hwm" aria-hidden="true"></div>
-  <div class="hz"><p class="ey">${esc(nm(ME))} · ${t.name}</p><h1>${greet}${ME=='lud'?', Ben':''}</h1>
+  <div class="hz"><p class="ey">${esc(nm(ME))} · ${t.name}</p><h1>${greet}${firstName(ME)?', '+esc(firstName(ME)):''}</h1>
    <p class="sub">${next?`Next fixtures: ${fmt(next)}, ${nx.length} team${nx.length==1?'':'s'} ${(l=>l.length>1?'across '+l.slice(0,-1).join(', ')+' and '+l[l.length-1]:'playing '+l[0])([...new Set(nx.map(f=>f.sport))]).toLowerCase()}.`:'No fixtures booked for this term yet.'}</p>
    <div class="kp k3"><div><b>${inc.length}</b><span>request${inc.length==1?'':'s'} to answer</span></div><div><b>${on.length}</b><span>fixtures booked</span></div><div><b>${freeN}</b><span>team dates to fill</span></div></div>
-   <div class="row"><button class="b hb big" data-a="go" data-v="calendar">Book a fixture</button><button class="b hg big" data-a="go" data-v="requests">Answer requests${inc.length?` (${inc.length})`:''}</button></div></div>
+   <div class="row"><button class="b hb big" data-a="go" data-v="calendar">Book a fixture</button><button class="b hg big" data-a="go" data-v="requests">Answer requests${inc.length?` (${inc.length})`:''}</button>${(()=>{try{return localStorage.getItem('fxTour')}catch(e){return 1}})()?'':'<button class="b hg big" data-a="tour0">Take the 2-minute tour</button>'}</div></div>
   <div class="hr hz">${termGlance()}</div>
  </section>`,
  network:(()=>{const mem=MEMS(),gs=GUESTS(),tot=mem.length+gs.length,inv=(D.invites||[]).map(i=>i.school);return `<section class="box"><div class="bh"><h2>Your opponents on Fixture Exchange</h2><span class="mut">${mem.length} of ${tot}</span></div><div class="meter"><i style="width:${mem.length/tot*100}%"></i></div><p class="mut" style="margin:10px 4px 4px;font-size:14.5px">Not yet joined. You can still send them requests by email.</p>${gs.map(s=>`<div class="it">${shirt(s.id,22)}<div class="tx"><p><b>${esc(s.name)}</b></p><p class="s">${inv.includes(s.name)?'Invitation sent':'Not yet joined'}</p></div><button class="b sm" data-a="ginv" data-id="${s.id}"${inv.includes(s.name)?' disabled':''}>${inv.includes(s.name)?'Invited':'Invite'}</button></div>`).join('')}${gs.some(s=>!inv.includes(s.name))?'<div class="it"><button class="lnk" data-a="ginvall">Invite all</button></div>':''}</section>`})(),
@@ -1187,11 +1069,11 @@ function vHome(){
  const L=getLayout(),hidden=Object.keys(WT).filter(k=>!L.some(x=>x.id==k));
  const SZ={1:'Narrow',2:'Wide',3:'Full width'},chev=d=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d?'M6 9l6 6 6-6':'M6 15l6-6 6 6'}"/></svg>`;
  if(edit){
-  const tiles=L.filter(x=>W[x.id]).map(x=>`<div class="wg w${x.w} ed" data-w="${x.id}"><div class="wov"><span class="wname"><span class="grip">⋮⋮</span>${WT[x.id]}</span><span class="wszl">${SZ[x.w]}</span><button class="wx" data-a="wrmx" data-id="${x.id}" aria-label="Remove ${WT[x.id]}">×</button><span class="wrz" title="Drag to resize"><i></i></span></div>${W[x.id]}</div>`).join('');
+  const tiles=L.filter(x=>W[x.id]).map((x,i,arr)=>`<div class="wg w${x.w} ed" data-w="${x.id}"><div class="wov"><span class="wname"><span class="grip">⋮⋮</span>${WT[x.id]}</span><span class="wszl">${SZ[x.w]}</span><span class="wctl"><button data-a="wmv" data-id="${x.id}" data-d="-1"${i?'':' disabled'}>↑ Move up</button><button data-a="wmv" data-id="${x.id}" data-d="1"${i<arr.length-1?'':' disabled'}>↓ Move down</button><button data-a="wsz" data-id="${x.id}" aria-label="Width: ${SZ[x.w]}. Change width">Width: ${SZ[x.w]}</button></span><button class="wx" data-a="wrmx" data-id="${x.id}" aria-label="Remove ${WT[x.id]}">×</button><span class="wrz" title="Drag to resize"><i></i></span></div>${W[x.id]}</div>`).join('');
   return `<div class="custbar"><button class="b" data-a="wcancel">← Back to home page</button><div><b>Customising your home page</b><span>Changes save automatically</span></div><button class="b" data-a="wcancel" data-v="undo">Cancel changes</button><button class="b pri" data-a="wedit">Done</button></div>
   <div class="cust"><div class="board" id="board"><div class="hlay ed" id="hlay">${tiles}</div></div>
   <aside class="tray"><h3>Customise home page</h3>
-   <ol class="tips"><li><b>Move:</b> drag any widget to a new position.</li><li><b>Resize:</b> drag a widget's right edge to make it narrower or wider.</li><li><b>Remove:</b> select × on the widget.</li></ol>
+   <ol class="tips"><li><b>Move:</b> drag any widget, or use Move up and Move down.</li><li><b>Resize:</b> drag a widget's right edge, or use the Width button.</li><li><b>Remove:</b> select × on the widget.</li></ol>
    <h4>Colours</h4><div class="seg sm">${HSTY.map(([k,n])=>`<button data-a="hsty" data-s="${k}" aria-pressed="${hs==k}">${n}</button>`).join('')}</div>
    <h4>Add widgets</h4>${hidden.length?hidden.map(k=>`<button class="twc" data-a="wadd" data-id="${k}"><span><b>${WT[k]}</b><small>${WD[k]}</small></span><em>Add</em></button>`).join(''):'<p class="mut">All widgets are on your home page.</p>'}
    <div class="row" style="margin-top:16px"><button class="b pri" data-a="wedit">Done</button><button class="b" data-a="wreset">Restore default</button></div></aside></div>`;
@@ -1206,8 +1088,6 @@ const WDEF=[{id:'welcome',w:3},{id:'actions',w:2},{id:'network',w:1},{id:'next',
 const WSIZE={network:1,welcome:3,quick:3,checklist:2,actions:2,next:2,waiting:2,balance:1,festivals:1,board:1,messages:1,vacancies:1};
 function getLayout(){if(U.layout)return U.layout;let l=null;try{l=JSON.parse(localStorage.getItem('fxLayout2')||'null')}catch(e){}if(!Array.isArray(l)||!l.every(x=>x&&WT[x.id]&&[1,2,3].includes(x.w)))l=WDEF.map(x=>({...x}));U.layout=l;return l}
 function setLayout(l){U.layout=l;try{localStorage.setItem('fxLayout2',JSON.stringify(l))}catch(e){}render()}
-const cheerCols=['#ff7a2f','#f2c14e','#3aa86a','#8cc4ec','#0c4a2c'];
-function confetti(big){if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('div');c.className='cf';c.innerHTML=Array.from({length:big?80:40},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;background:${cheerCols[Math.floor(Math.random()*5)]};animation-delay:${(Math.random()*.3).toFixed(2)}s;animation-duration:${(1.1+Math.random()*.9).toFixed(2)}s"></i>`).join('');document.body.append(c);setTimeout(()=>c.remove(),2600)}
 
 const STL={accepted:'Accepted',declined:'Declined',withdrawn:'Withdrawn',countered:'New date suggested'};
 function rqCard(r,mode){
@@ -1292,7 +1172,7 @@ function vSch(){
  return `<section class="top"><div><h1>Member schools</h1><p class="mut">Profiles save re-sending directions and kit colours every year. Each school fills in its own profile; everything shown here is sample data.</p></div><button class="b pri" data-a="invite">Invite a school</button></section>
  <div class="cards">${MEMS().map(s=>`<article class="card"><header><h3>${shirt(s.id,24)}${esc(s.name)}</h3><span class="mut">${esc(s.town)}</span></header>
  <p>Facilities: ${esc(s.pitch)}<br>Contact: ${esc(s.who)}</p>
- <p class="mut">Teams: ${AGES.map(a=>`${a} ${D.teams[s.id][a]}`).join(' · ')}<br>Fixtures kept last year: ${s.rel}% (sample figure)</p>
+ <p class="mut">Teams: ${AGES.map(a=>`${a} ${D.teams[s.id][a]}`).join(' · ')}<br>${respTxt(s.id)} · ${cxTxt(s.id)}</p>
  ${(()=>{const d=D.tdates[s.id][T().id];return `<p class="mut">${T().name}: ${fmt(d.s)} to ${fmt(d.e)}<br>Half term: ${fmt(d.hs)} to ${fmt(d.he)}${(D.ex[s.id]||[]).length?`<br>Exeats: ${D.ex[s.id].map(fmt).join(', ')}`:''}</p>`})()}<button class="b sm" data-a="chatwith" data-id="${s.id}">Message</button></article>`).join('')}</div>
  <h2 class="sec">Schools you play that have not joined</h2><p class="mut">Requests can still be sent to them by email from the calendar. Each one that joins makes availability more complete for everyone.</p>
  <div class="cards">${GUESTS().map(g=>{const inv=D.invites.some(i=>i.school==g.name);return `<article class="card"><header><h3>${shirt(g.id,24)}${esc(g.name)}</h3><span class="mut">${esc(g.town)}</span></header><button class="b${inv?'':' pri'}" data-a="ginv" data-id="${g.id}"${inv?' disabled':''}>${inv?'Invitation sent':'Invite to join'}</button></article>`}).join('')}</div>
@@ -1321,9 +1201,9 @@ function vMine(){
  <div class="box scroll"><table class="t"><thead><tr><th>Age group</th><th>Teams</th><th>Standard this year</th></tr></thead><tbody>
  ${AGES.map(a=>`<tr><td><b>${a}</b></td><td><input type="number" min="0" max="5" id="tm-${a}" value="${D.teams[ME][a]}" style="width:80px"></td><td><select id="sd-${a}">${STD.map(s=>`<option${s==D.std[ME][a]?' selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}
  </tbody></table></div><p style="margin-top:12px"><button class="b pri" data-a="teams">Save teams</button></p></div>
- <div class="panel"><h3>SOCS link</h3><p>Fixture Exchange reads the fixtures feed SOCS publishes for ${esc(nm(ME))}, so anything entered straight into SOCS still shows here and availability stays accurate. Agreed fixtures go back to SOCS as an export until SOCS offers a way to receive them directly.</p>
+ <div class="panel"><h3>SOCS link</h3><p>Fixture Exchange reads the fixtures feed SOCS publishes for ${esc(nm(ME))}, so anything entered straight into SOCS still shows here and availability stays accurate. For each agreed fixture, the home school enters it in SOCS once and SOCS copies it to the opponent, which avoids duplicate fixtures. Fixture Exchange shows who enters each one and copies your home fixtures for you.</p>
  <p class="mut">Feed status: connected (sample) · last read this morning</p>
- <button class="b" data-a="socsread">Read SOCS feed now</button><button class="b" data-a="socs">Copy ${U.sport.toLowerCase()} fixtures for SOCS</button></div>`;
+ <button class="b" data-a="socsread">Read SOCS feed now</button><button class="b" data-a="socs">Copy home ${U.sport.toLowerCase()} fixtures for SOCS</button></div>`;
 }
 const EMLOGO='<svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.2 4.6 7.1v11.6c0 9.8 6.5 16.6 15.4 20.1 8.9-3.5 15.4-10.3 15.4-20.1V7.1z" fill="#fff"/><path d="M20 5.2 7.6 9.2v9.5c0 8.1 5.3 13.8 12.4 17z" fill="#2e9b5f"/><path d="M20 5.2l12.4 4v9.5c0 8.1-5.3 13.8-12.4 17z" fill="#2f62b8"/><path d="M13.3 13.8 20 26.6l6.7-12.8" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="9.8" r="2.1" fill="#ff7a2f"/></svg>';
 const dirN=id=>{const w=sch(id).who||'';return /^director/i.test(w)?`${nm(id)}'s director of sport`:w};
@@ -1355,17 +1235,17 @@ function emMsg(){let items=Object.keys(D.chats).filter(k=>k.split('|').includes(
 function emAcc(){const r=D.rq.find(r=>r.from==ME&&r.st=='accepted')||{to:'elm',sport:'Football',date:T().dk[2],time:'14:30',teams:[{age:'U11',l:'A',h:ME},{age:'U11',l:'B',h:ME}]};const o=r.to;
  return emShell(`Fixture confirmed: ${nm(o)} accepted your request`,'Fixture confirmed',`<div class="embody"><div style="display:inline-block;background:#e3f3ea;color:#1f7a49;font-weight:600;font-size:13px;padding:4px 12px;border-radius:20px;margin-bottom:10px">✓ Confirmed</div><h1>${esc(nm(o))} accepted your request</h1><p class="lead">The fixture is now in both schools' calendars.</p>
  <div class="emsec"><div class="emrow"><span class="d">${fmt(r.date)}</span>${shirt(o,22)}<span class="x"><b>${esc(nm(o))}</b> · ${r.sport}<br><span style="color:#5b6577;font-size:13px">${tl(r.teams)} · ${esc(r.time)}</span></span><span class="emtag ${tH(r,r.teams[0])==ME?'h':'a'}">${tH(r,r.teams[0])==ME?'Home':'Away'}</span></div></div>
- <a class="embtn" href="#calendar">View in your calendar</a><p style="color:#5b6577;font-size:13px;margin:0 0 18px">Remember to add it to SOCS, or use Export to SOCS at the end of term.</p></div>`)}
+ <a class="embtn" href="#calendar">View in your calendar</a><p style="color:#5b6577;font-size:13px;margin:0 0 18px">${tH(r,r.teams[0])==ME?'You are the home school, so please enter this fixture in SOCS. SOCS will copy it to '+esc(nm(o))+'.':esc(nm(o))+' are the home school and will enter it in SOCS. It will appear in your SOCS listing automatically.'}</p></div>`)}
 function vNotify(){
  const n=D.notify,inc=D.rq.filter(r=>r.st=='open'&&r.to==ME),first=T().dk.filter(k=>!blk(ME,k)).slice(0,4);
  const fx=D.fx.filter(f=>f.st=='on'&&mine(f)&&first.includes(f.date)).sort((a,b)=>(a.date+a.age+a.letter).localeCompare(b.date+b.age+b.letter));
  const byDay=first.map(k=>{const l=fx.filter(f=>f.date==k);return l.length?`<li><b>${fmt(k)}</b>: ${[...new Set(l.map(f=>other(f)))].map(o=>`${esc(nm(o))} (${tl(l.filter(f=>other(f)==o).map(f=>({age:f.age,l:f.letter})))})`).join('; ')}</li>`:''}).join('');
  const sl=D.sl.filter(s=>s.st=='open'&&s.by!=ME);
  const ck=(id,t)=>`<label class="chk"><input type="checkbox" id="nt-${id}"${n[id]?' checked':''} data-c="notify"> ${t}</label>`;
- return `<section class="top"><div><h1>Email settings and reminders</h1><p class="mut">Get an email for anything that needs action, plus an optional summary, so there is no need to log in every day.</p></div></section>
- <div class="panel"><h3>Email me straight away when</h3>${ck('req','A school sends me a request')}${ck('chg','A fixture is changed or called off')}${ck('slot','A vacancy matches one of my available teams')}
+ return `<section class="top"><div><h1>Email settings and reminders</h1><p class="mut">One daily summary by default, plus an immediate email for new requests and last-minute changes, so there is no need to log in every day.</p></div></section>
+ <div class="panel"><h3>Email me straight away when</h3>${ck('req','A school sends me a request')}${ck('chg','A fixture in the next 48 hours is changed or called off')}${ck('slot','A vacancy matches one of my available teams')}
  <label>Messages from other directors <select id="nt-msgm" data-c="notify">${[['unread','Only if unread after an hour'],['all','Every message'],['summary','In my summary email only'],['never','Never']].map(([v,t])=>`<option value="${v}"${(n.msgm||'unread')==v?' selected':''}>${t}</option>`).join('')}</select></label>
- <p class="mut" style="margin:-4px 0 8px;font-size:14px">If you read a message on Fixture Exchange within the hour, no email is sent. Several unread messages arrive together in one email. Schools not yet on Fixture Exchange always receive requests by email.</p>
+ <p class="mut" style="margin:-4px 0 8px;font-size:14px">If you read a message on Fixture Exchange within the hour, no email is sent. Several unread messages arrive together in one email. Schools not yet on Fixture Exchange always receive requests by email. Reply to any request email with Accept, Decline or a new date and Fixture Exchange records it.</p>
  <label>Remind me about requests I haven't answered after <select id="nt-mine" data-c="notify">${[[1,'1 day'],[2,'2 days'],[3,'3 days'],[5,'5 days'],[0,'Never']].map(([v,t])=>`<option value="${v}"${n.mine==v?' selected':''}>${t}</option>`).join('')}</select></label>
  <label>Remind other schools about my requests automatically after <select id="nt-auto" data-c="notify">${[[0,'Never, I will send them'],[3,'3 days'],[5,'5 days'],[7,'7 days']].map(([v,t])=>`<option value="${v}"${n.auto==v?' selected':''}>${t}</option>`).join('')}</select></label>
  <label>Summary email <select id="nt-digest" data-c="notify">${[['none','None'],['daily','Daily, 7am'],['weekly','Weekly, Monday 7am']].map(([v,t])=>`<option value="${v}"${n.digest==v?' selected':''}>${t}</option>`).join('')}</select></label></div>
@@ -1373,55 +1253,57 @@ function vNotify(){
  ${U.emv=='acc'?emAcc():U.emv=='msg'?emMsg():n.digest=='none'?'<p class="mut">Summary emails are switched off. Choose Daily or Weekly above to see a preview.</p>':emDigest(n.digest)}`;
 }
 const VIEWS={home:vHome,planner:vPlan,calendar:vCal,find:vFind,slots:vGaps,requests:vReq,festivals:vFest,templates:vTpl,ledger:vLed,board:vBoard,resources:vRes,schools:vSch,'my-school':vMine,notifications:vNotify};
-const MENU=[['Everyday',[['home','Home'],['calendar','Calendar'],['requests','Requests'],['find','Find opposition'],['slots','Fixtures wanted']]],['Planning',[['planner','Plan ahead'],['templates','Copy last season'],['festivals','Festivals and tournaments'],['ledger','Home and away']]],['Schools',[['schools','Member schools'],['board','Noticeboard'],['resources',"Directors' resources"]]],['Settings',[['my-school','Your school'],['notifications','Email settings']]]];
+const MENU=[['Everyday',[['home','Home'],['calendar','Calendar'],['requests','Requests'],['find','Find opposition'],['slots','Fixtures wanted']]],['Planning',[['planner','Plan ahead'],['templates','Copy last season']]],['Schools and settings',[['schools','Member schools'],['my-school','Your school'],['notifications','Email settings']]],['Coming later',[['festivals','Festivals and tournaments'],['ledger','Home and away'],['board','Noticeboard'],['resources',"Directors' resources"]]]];
 const TABS=[["home", "Home", "<path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z\"/>"], ["calendar", "Calendar", "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/>"], ["requests", "Requests", "<path d=\"M4 5h16v11H9l-5 4z\"/>"]];
-const HUBS={fixtures:[['calendar','Calendar'],['find','Find opposition'],['slots','Fixtures wanted'],['requests','Requests']],season:[['planner','Plan ahead'],['festivals','Festivals'],['templates','Copy last season'],['ledger','Home and away']],community:[['board','Noticeboard'],['resources',"Directors' resources"],['schools','Member schools']],account:[['my-school','Your school'],['notifications','Email settings']]};
-const HUBTXT={fixtures:'Book and manage this term',season:'Plan terms and years ahead',community:'Share with other directors',account:'Your school and settings'};
-const hubOf=v=>Object.keys(HUBS).find(h=>HUBS[h].some(x=>x[0]==v));
+function focusKey(){const a=document.activeElement;if(!a||a==document.body)return null;if(a.id&&!a.closest('#tour'))return '#'+CSS.escape(a.id);if(!a.dataset||!a.dataset.a)return null;return '['+['a','id','v','dk','age','l','s','t','n','m','d','w'].filter(k=>a.dataset[k]!=null).map(k=>`data-${k}="${CSS.escape(a.dataset[k])}"`).join('][')+']'}
 function render(){
+ const fk=focusKey();
  $('#signin').hidden=!U.out;$('#app').hidden=U.out;if(U.out)return;
+ if(D)saveDemo();
  if(!T().sports.includes(U.sport)&&U.view!='ledger')U.sport=T().sports[0];
  const inc=D.rq.filter(r=>r.st=='open'&&r.to==ME).length+newsR().length;
  $('#mbadge').hidden=!inc;$('#mbadge').textContent=inc;
- $('#menu').innerHTML=MENU.map(([g,items])=>`<h4>${g}</h4>${items.map(([k,t])=>`<button data-a="go" data-v="${k}"${k==U.view?' aria-current="page"':''}><span>${t}</span>${k=='requests'&&inc?`<span class="badge">${inc}</span>`:''}</button>`).join('')}`).join('')+`<hr><button data-a="testmode">Test as another school</button><button data-a="dockopen">Messages</button><button data-a="search">Search</button><button data-a="tour0">Take the tour</button><button data-a="wizard">Set up your school</button><button data-a="invite">Invite a school</button><button data-a="signout">Sign out</button>`;
- const hub=hubOf(U.view);if(hub)U.hubLast[hub]=U.view;
+ $('#menu').innerHTML=MENU.map(([g,items])=>`<h4>${g}${g=='Coming later'?' <small>· preview, not in the pilot</small>':''}</h4>${items.map(([k,t])=>`<button data-a="go" data-v="${k}"${k==U.view?' aria-current="page"':''}><span>${t}</span>${k=='requests'&&inc?`<span class="badge">${inc}</span>`:''}</button>`).join('')}`).join('')+`<hr><button data-a="testmode">Test as another school</button><button data-a="dockopen">Messages</button><button data-a="search">Search</button><button data-a="tour0">Take the tour</button><button data-a="wizard">Set up your school</button><button data-a="invite">Invite a school</button><button data-a="reset">Reset demo</button><button data-a="signout">Sign out</button>`;
  const tb=TABS.map(([k,t,p])=>`<button data-a="go" data-v="${k}"${U.view==k?' aria-current="page"':''}><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg><span>${t}</span>${k=='requests'&&inc?`<em class="badge">${inc}</em>`:''}</button>`).join('');
  $('#tabs').innerHTML=tb;$('#bnav').innerHTML=tb;
  const g0=$('.grid'),sl=g0?g0.scrollLeft:0,pv=U.lastView;U.lastView=U.view;
- const sub=hub?`<nav class="subnav" aria-label="${hub}"><div class="sn"><div class="snl">${HUBS[hub].map(([k,t])=>`<button data-a="go" data-v="${k}"${k==U.view?' aria-current="page"':''}>${t}${k=='requests'&&inc?`<em class="badge">${inc}</em>`:''}</button>`).join('')}</div></div></nav>`:'';
- $('#subwrap').innerHTML='';
- $('#avi').textContent=ME=='lud'?'BG':code(ME).slice(0,2);$('#whon').innerHTML=ME=='lud'?'Ben Green<br><small>Ludgrove</small>':`Director of sport<br><small>${esc(nm(ME))}</small>`;
- $('#testbar').innerHTML=U.tested?`<div class="tbar">${shirt(ME,22)}<span>Test mode: you are viewing as <b>${esc(nm(ME))}</b></span><label class="tsel">Switch to <select id="asme" data-c="asme">${SCHOOLS.filter(x=>!x.guest).map(x=>`<option value="${x.id}"${x.id==ME?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>${ME!='lud'?'<button class="lnk" data-a="asme" data-id="lud">Back to Ludgrove</button>':''}<button class="lnk" data-a="asoff">End test mode</button></div>`:'';document.body.classList.toggle('home',U.view=='home');
+ $('#avi').textContent=initials(ME);{const w=`Your school: ${person(ME)||'Director of sport'}, ${nm(ME)}`;$('#who').setAttribute('aria-label',w);$('#who').title=w}
+ $('#testbar').innerHTML=U.tested?`<div class="tbar">${shirt(ME,22)}<span>Test mode: you are viewing as <b>${esc(nm(ME))}</b></span><label class="tsel">Switch to <select id="asme" data-c="asme">${SCHOOLS.filter(x=>!x.guest).map(x=>`<option value="${x.id}"${x.id==ME?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>${ME!='lud'?`<button class="lnk" data-a="asme" data-id="lud">Back to ${esc(nm('lud'))}</button>`:''}<button class="lnk" data-a="asoff">End test mode</button></div>`:'';document.body.classList.toggle('home',U.view=='home');
  $('#main').innerHTML=VIEWS[U.view]();
  const g1=$('.grid');if(g1&&pv==U.view)g1.scrollLeft=sl;
  renderDock();
  if(U.edit&&U.view=='home')fitBoard();
  if(U.modal)U.modal();
+ labelStacks();
+ if(fk){const el=document.querySelector(fk);if(el&&el!=document.activeElement&&!el.disabled&&el.offsetParent!==null)try{el.focus({preventScroll:true})}catch(e){}}
 }
 
 /* ---------- modal, menu, toast ---------- */
-const openM=(html,fn,cls)=>{$('#sheet').innerHTML=`<button class="b x" data-a="close">Close</button>`+html;$('#ov').className=cls||'';$('#ov').hidden=false;U.modal=fn||null};
-const closeM=()=>{$('#ov').hidden=true;U.modal=null};
+const openM=(html,fn,cls)=>{const was=$('#ov').hidden;if(was)U.ret=document.activeElement;$('#sheet').innerHTML=`<button class="b x" data-a="close">Close</button>`+html;$('#ov').className=cls||'';$('#ov').hidden=false;U.modal=fn||null;labelStacks($('#sheet'));if(was)setTimeout(()=>{const f=$('#sheet').querySelector('input:not([type=hidden]),select,textarea')||$('#sheet .x');f&&!$('#ov').hidden&&f.focus({preventScroll:true})},20)};
+const closeM=()=>{const was=!$('#ov').hidden;$('#ov').hidden=true;U.modal=null;if(was&&U.ret&&document.contains(U.ret))try{U.ret.focus({preventScroll:true})}catch(e){}U.ret=null};
 const menu=open=>{$('#menu').hidden=!open;$('#mb').setAttribute('aria-expanded',open)};
 let tt;
-function toast(m,undo,cheer){const t=$('#toast');t.classList.toggle('cheer',!!cheer);t.innerHTML=`<span>${esc(m)}</span>${undo?'<button data-a="undo">Undo</button>':''}`;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,6000)}
+function toast(m,undo){const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span>${undo?'<button data-a="undo">Undo <span class="vh">(or press Ctrl+Z)</span></button>':''}<button data-a="toastx" aria-label="Dismiss message">×</button>`;t.hidden=false;clearTimeout(tt);if(!undo)tt=setTimeout(()=>t.hidden=true,7000)}
 function act(msg,fn){
  const cnt=()=>D.fx.filter(f=>f.st=='on').length,before=cnt();
- U.undo.push(JSON.stringify(D));fn();render();
+ U.undo.push(JSON.stringify(D));if(U.undo.length>30)U.undo.shift();fn();render();
  const gained=cnt()-before;
- if(gained>0){toast(`${msg}. Season ${season().pct}% booked`,true,true)}
+ if(!msg)return;
+ if(gained>0)toast(`${msg}. Season ${season().pct}% booked`,true);
  else toast(msg,true);
 }
 const newsR=()=>D.rq.filter(r=>r.from==ME&&r.news&&(r.st=='accepted'||r.st=='declined'));
 function replyNote(r,ok){const k=pk(r.to,r.from);const x=r.st=='accepted'?`✓ Fixture confirmed: ${tl(ok||r.teams)} ${r.sport} on ${fmtY(r.date)}, ${r.time}. ${venueTxt(r)}. It is now in both calendars.`:`Request declined: ${tl(r.teams)} ${r.sport} on ${fmtY(r.date)}. ${r.why?'Reason: '+r.why:'We are unable to play on this date.'}`;
  (D.chats[k]=D.chats[k]||[]).push({by:r.to,t:'Just now',x,sys:1});D.unread[k+'>'+r.from]=(D.unread[k+'>'+r.from]||0)+1;r.news=1}
 const log=x=>D.log.push({t:'Just now',x,by:ME});
+const socsLine=f=>`<p class="socs">${f.h==ME?`<b>You enter this in SOCS</b> (home school). It then appears in ${esc(nm(other(f)))}'s SOCS listing automatically.`:`<b>${esc(nm(f.h))} enter this in SOCS</b> (home school). It appears in your SOCS listing automatically, so do not add it yourself.`}</p>`;
 function fxModal(id){
  const f=D.fx.find(x=>x.id==id);if(!f)return closeM();
  const o=other(f),host=sch(f.h);
  openM(`<h2>${f.age} ${f.letter} ${f.sport} v ${esc(nm(o))}</h2>
  <p class="big" style="margin:0">${fmtY(f.date)} · ${f.h==ME?'Home':'Away at '+esc(host.name)} · ${esc(f.time)}</p>
  <p class="mut" style="margin:0;display:flex;align-items:center;gap:8px">${esc(host.town)} · ${shirt(ME,22)} v ${shirt(o,22)} ${esc(nm(o))} kit</p>
+ ${f.st=='on'?socsLine(f):''}
  ${f.st=='off'?`<p class="note">Called off: ${esc(f.why)}</p><div class="row"><button class="b pri" data-a="refind" data-id="${f.id}">Find a new date</button><button class="b" data-a="on" data-id="${f.id}">Reinstate</button></div>`
  :`<div class="row"><label>Kick-off <input type="time" id="ko" value="${esc(f.time)}"></label><button class="b" data-a="time" data-id="${f.id}">Change time</button></div>
   <div class="row"><label>Call it off <select id="why"><option>Weather</option><option>Pitch waterlogged</option><option>Illness in the year group</option><option>Other</option></select></label><button class="b warnb" data-a="off" data-id="${f.id}">Cancel fixture</button></div>`}
@@ -1430,6 +1312,11 @@ function fxModal(id){
  <textarea id="msg" placeholder="Message ${esc(sch(o).who)}"></textarea><button class="b pri" data-a="msg" data-id="${f.id}">Send message</button>
  <h3 style="font-size:17px">History</h3><ul class="log">${f.hist.map(h=>`<li><b>${esc(h.t)}</b> · ${esc(h.x)}</li>`).join('')}</ul>`,()=>fxModal(id));
 }
+function rearrange(ids){U.raDone=[];const fx=ids.map(F_).filter(Boolean);if(!fx.length)return closeM();
+ const show=()=>{const os=[...new Set(fx.map(other))];openM(`<h2>Rearrange these fixtures?</h2><p class="mut" style="margin:0">Each school has had one message about the call-off. Suggest a new date to each school: only dates when both schools have these teams free are listed.</p>
+ ${os.map(o=>{const g=fx.filter(f=>other(f)==o),sp=g[0].sport,t=termOf(g[0].date),opts=t.dk.filter(k=>k>g[0].date&&!blk(ME,k)&&!blk(o,k)&&g.some(f=>free(ME,sp,k,f.age,f.letter)&&free(o,sp,k,f.age,f.letter))).slice(0,6),sent=U.raDone.includes(o);
+  return `<div class="qk"><div class="qh">${shirt(o,28)}<div><b>${esc(nm(o))}</b><span>${tl(g.map(f=>({age:f.age,l:f.letter})))} ${sp}</span></div></div>${sent?'<p class="ok" style="margin:0">New date suggested</p>':opts.length?`<div class="row"><label>New date <select id="ra-${o}">${opts.map(k=>`<option value="${k}">${fmt(k)}</option>`).join('')}</select></label><button class="b pri" data-a="rasend" data-id="${g.map(f=>f.id).join(',')}">Suggest this date</button></div>`:'<p class="mut" style="margin:0">No shared free date left this term. Message them to agree one.</p>'}</div>`}).join('')}
+ <button class="b" data-a="close">Done</button>`,show,'dr')};show()}
 function dayModal(dk){
  const l=D.fx.filter(f=>mine(f)&&f.date==dk&&f.sport==U.sport).sort((a,b)=>(a.age+a.letter).localeCompare(b.age+b.letter));
  const on=l.filter(f=>f.st=='on'),home=on.filter(f=>f.h==ME);
@@ -1449,7 +1336,6 @@ const go=v=>{closeM();menu(false);if(location.hash.slice(1)==v){U.view=v;render(
 const offFx=(f,w)=>{chg(f,`called off (${w})`);f.st='off';f.why=w;f.hist.push({t:'Just now',x:`Called off: ${w}`});f.th.push({by:ME,t:'Just now',x:`Called off: ${w}.`})};
 const A={
  go:d=>go(d.v),
- hub:d=>go(U.hubLast[d.v]||HUBS[d.v][0][0]),
  menu:()=>menu($('#menu').hidden),
  sport:d=>{U.sport=d.s;render()},
  fx:d=>fxModal(d.id),
@@ -1523,18 +1409,11 @@ const A={
   act(had?'Running order rebuilt with a new match order':'Running order created',()=>{f.pitches=pi;f.len=ln;f.time=st;f.sched=ns});
   setTimeout(()=>{const w=$('#fschw');if(w){w.scrollIntoView({block:'nearest',behavior:'smooth'});w.animate([{background:'#fff4d6'},{background:'transparent'}],{duration:1200})}},50)},
  tgo:d=>{location.hash='calendar';setTimeout(()=>{const b=document.querySelector(`.grid th button[data-dk="${d.dk}"]`);if(b){b.scrollIntoView({inline:'center',block:'nearest'});b.closest('th').animate([{background:'#ffe2c7'},{background:'transparent'}],{duration:1600})}},120)},
- hv:d=>{U.hv=d.v;render()},
- mdm:d=>{U.md=+d.v?(U.md||0)+(+d.v):0;render()},
- hsp:d=>{U.hsp=d.v;render()},
- hquick:d=>{U.sport=d.sp;quick(d.dk,d.age,d.l)},
- wkm:d=>{U.wk=+d.v?(U.wk||0)+(+d.v):0;render()},
  emv:d=>{U.emv=d.v;render()},
  rqok:d=>{const l=d.id?[R_(d.id)]:newsR();l.forEach(r=>r.news=0);render()},
  rqcal:d=>{const r=R_(d.id);r.news=0;U.sport=r.sport;U.term=termOf(r.date).id;A.tgo({dk:r.date})},
  fmv:d=>{const f=FE(d.id),i=+d.v,j=i+(+d.d),A=f.sched[i],B=f.sched[j];if(!B)return;act('Match moved',()=>{[A.a,A.b,B.a,B.b]=[B.a,B.b,A.a,A.b]})},
  ftidy:d=>{const f=FE(d.id);act('Running order tidied',()=>{f.sched=packSlots(f.sched.map(g=>[g.a,g.b]),f.pitches||2,f.len||12,f.sched[0].tm)})},
- fearly:d=>{const f=FE(d.id),id=$('#fearly').value,pr=f.sched.map(g=>[g.a,g.b]),mine=pr.filter(g=>g.includes(id)),rest=pr.filter(g=>!g.includes(id));
-  act('',()=>{f.sched=packSlots(mine.concat(rest),f.pitches||2,f.len||12,f.sched[0].tm)});toast(`${nm(id)} now finish by ${lastFor(f,id)}`,true)},
  fsend:d=>{const f=FE(d.id);act(`Running order sent to ${f.entries.length} schools`,()=>{msgAll(f,'The running order is now available on the Festivals page. '+f.sched.filter(g=>g.tm==f.sched[0].tm).map(g=>`${g.tm} pitch ${g.p}: ${nm(g.a)} v ${nm(g.b)}`).join('; ')+'.');log(`You sent the running order for the ${f.title}.`)})},
  fcan:d=>{const f=FE(d.id),why=$('#fwhy').value.trim();if(!confirmCan(f))return;act('Festival cancelled',()=>{f.st='off';f.why=why;msgAll(f,`This festival has been cancelled${why?': '+why:''}. Apologies for the inconvenience.`);log(`You cancelled the ${f.title}.`)});closeM()},
  fin:d=>{const f=FE(d.id);act(`Entered the ${f.title}`,()=>{f.entries.push(ME);log(`You entered your ${f.age} A team in ${nm(f.host)}'s festival on ${fmt(f.date)}.`)})},
@@ -1549,8 +1428,11 @@ const A={
  tplall:()=>{let n=0;act('Requests sent',()=>{D.tpl.forEach(p=>{const r=tplRow(p);if(r.can){n++;D.rq.push({id:nid(),sport:p.sport,date:r.dk,teams:r.ok,from:ME,to:p.opp,host:p.host==ME?p.opp:ME,time:kick(r.dk,p.sport),note:'Same fixture as last year, with venues swapped.',st:'open',at:'Just now'})}});log(`You sent ${n} requests copied from last Michaelmas.`)});toast(`${n} requests sent`,true)},
  time:d=>{const f=F_(d.id),v=$('#ko').value;if(!v||v==f.time)return;act(`Kick-off changed to ${v}`,()=>{f.th.push({by:ME,t:'Just now',x:`Kick-off moved from ${f.time} to ${v}.`});f.hist.push({t:'Just now',x:`Kick-off changed from ${f.time} to ${v} by ${nm(ME)}`});chg(f,`kick-off moved from ${f.time} to ${v}`);f.time=v;log(`${f.age} ${f.letter} v ${nm(other(f))} now starts at ${v}. ${nm(other(f))} would get an email.`)})},
  off:d=>{const f=F_(d.id),w=$('#why').value;act('Fixture cancelled',()=>{offFx(f,w);log(`${f.age} ${f.letter} v ${nm(other(f))} on ${fmt(f.date)} called off (${w}). ${nm(other(f))} would get an email straight away.`)})},
- dayoff:d=>{const w=$('#dwhy').value,l=D.fx.filter(f=>f.st=='on'&&mine(f)&&f.date==d.dk&&f.sport==U.sport&&(d.w=='all'||f.h==ME));const sc=[...new Set(l.map(other))].map(nm);
-  act(`${l.length} fixtures called off`,()=>{l.forEach(f=>offFx(f,w));log(`Weather call for ${fmt(d.dk)}: ${l.length} fixtures off. ${sc.join(', ')} would be emailed.`)})},
+ dayoff:d=>{const w=$('#dwhy').value,l=D.fx.filter(f=>f.st=='on'&&mine(f)&&f.date==d.dk&&f.sport==U.sport&&(d.w=='all'||f.h==ME));const os=[...new Set(l.map(other))];
+  act(`${l.length} fixtures called off`,()=>{l.forEach(f=>offFx(f,w));os.forEach(o=>{const g=l.filter(f=>other(f)==o),k=pk(ME,o);(D.chats[k]=D.chats[k]||[]).push({by:ME,t:'Just now',x:`Sorry, we have had to call off ${tl(g.map(f=>({age:f.age,l:f.letter})))} ${g[0].sport} on ${fmtY(d.dk)} (${w}). I will suggest a new date.`,sys:1});D.unread[k+'>'+o]=(D.unread[k+'>'+o]||0)+1});log(`Weather call for ${fmt(d.dk)}: ${l.length} fixtures off. ${os.map(nm).join(', ')} each get one message.`)});
+  rearrange(l.map(f=>f.id))},
+ rasend:d=>{const ids=d.id.split(','),l=ids.map(F_).filter(Boolean),o=other(l[0]),sp=l[0].sport,dk=$('#ra-'+o).value,teams=l.filter(f=>free(ME,sp,dk,f.age,f.letter)&&free(o,sp,dk,f.age,f.letter)).map(f=>({age:f.age,l:f.letter,h:f.h}));if(!teams.length)return toast('Those teams are no longer free on that date');
+  act(`New date suggested to ${nm(o)}`,()=>{D.rq.push({id:nid(),sport:sp,date:dk,teams,from:ME,to:o,host:teams[0].h,time:kick(dk,sp),note:`To replace our called-off fixture on ${fmt(l[0].date)}.`,st:'open',at:'Just now'});U.raDone=(U.raDone||[]).concat(o);log(`You asked ${nm(o)} to rearrange for ${fmt(dk)}.`)})},
  on:d=>{const f=F_(d.id);if(!free(ME,f.sport,f.date,f.age,f.letter)||!free(other(f),f.sport,f.date,f.age,f.letter))return toast('That team has been booked since');act('Fixture reinstated',()=>{chg(f,'reinstated');f.st='on';f.why='';f.hist.push({t:'Just now',x:`Reinstated by ${nm(ME)}`})})},
  refind:d=>{const f=F_(d.id),t=termOf(f.date);const nx=t.dk.find(k=>k>f.date&&!blk(ME,k))||t.dk.find(k=>!blk(ME,k));U.term=t.id;U.sport=f.sport;U.find={dk:nx,age:f.age};go('find')},
  msg:d=>{const f=F_(d.id),x=$('#msg').value.trim();if(!x)return;act('Message sent',()=>{f.th.push({by:ME,t:'Just now',x})})},
@@ -1559,7 +1441,7 @@ const A={
  teams:()=>{D.onb.teams=1;const nt={},ns={};for(const a of AGES){nt[a]=Math.max(0,Math.min(5,parseInt($('#tm-'+a).value,10)||0));ns[a]=$('#sd-'+a).value}act('Teams saved',()=>{D.teams[ME]=nt;D.std[ME]=ns;log('You updated your teams and standards.')})},
  play:d=>{D.onb.sports=1;const ts=TERMS.filter(t=>t.type==d.t),l=D.plays[ME][ts[0].id],on=l.includes(d.s);if(on&&l.length<2)return toast('Keep at least one sport each term');act(on?`${d.s} removed from ${d.t} terms`:`${d.s} added to ${d.t} terms`,()=>{ts.forEach(t=>{const x=D.plays[ME][t.id];D.plays[ME][t.id]=on?x.filter(y=>y!=d.s):SPORTS.filter(y=>x.includes(y)||y==d.s)})})},
  dlterm:()=>dlTerm(),
- testmode:()=>{menu(false);openM(`<h2>Test as another school</h2><p class="mut" style="margin:0">Switch between schools to try both sides of a fixture: send a request as Ludgrove, switch to the other school to accept it, then switch back. Everything stays in this browser.</p><div class="asl">${SCHOOLS.filter(x=>!x.guest).map(x=>`<button class="cl${x.id==ME?' on':''}" data-a="asme" data-id="${x.id}">${shirt(x.id,30)}<span class="cn"><b>${esc(x.name)}</b><small>${x.id==ME?'Current school':esc(x.town)}</small></span></button>`).join('')}</div>`)},
+ testmode:()=>{menu(false);openM(`<h2>Test as another school</h2><p class="mut" style="margin:0">Switch between schools to try both sides of a fixture: send a request as ${esc(nm('lud'))}, switch to the other school to accept it, then switch back. Everything stays in this browser.</p><div class="asl">${SCHOOLS.filter(x=>!x.guest).map(x=>`<button class="cl${x.id==ME?' on':''}" data-a="asme" data-id="${x.id}">${shirt(x.id,30)}<span class="cn"><b>${esc(x.name)}</b><small>${x.id==ME?'Current school':esc(x.town)}</small></span></button>`).join('')}</div>`)},
  asme:d=>switchTo(d.id),
  asoff:()=>{switchTo('lud');U.tested=false;render()},
  greq:d=>greqModal(d.dk,d.age,d.l),
@@ -1573,7 +1455,6 @@ const A={
  wcancel:d=>{if(d.v=='undo'&&U.lsnap){U.edit=false;setLayout(JSON.parse(U.lsnap));toast('Changes cancelled')}else{U.edit=false;render()}scrollTo(0,0)},
  wadd:d=>{const l=getLayout().slice();l.push({id:d.id,w:WSIZE[d.id]||1});setLayout(l);toast(`${WT[d.id]} added`)},
  wrmx:d=>{if(!getLayout().some(x=>x.id==d.id))return;setLayout(getLayout().filter(x=>x.id!=d.id));toast(`${WT[d.id]} removed`)},
- wrm:d=>{setLayout(getLayout().filter(x=>x.id!=d.id));toast(`${WT[d.id]} removed`)},
  wmv:d=>{const l=getLayout().slice(),i=l.findIndex(x=>x.id==d.id),j=i+(+d.d);if(j<0||j>=l.length)return;[l[i],l[j]]=[l[j],l[i]];setLayout(l)},
  wsz:d=>{setLayout(getLayout().map(x=>x.id==d.id?{...x,w:x.w%3+1}:x))},
  wreset:()=>{U.layout=null;try{localStorage.removeItem('fxLayout2')}catch(e){}setLayout(WDEF.map(x=>({...x})));toast('Default layout restored')},
@@ -1608,17 +1489,16 @@ const A={
  kst:d=>{D.kit[ME]={...kitOf(ME),st:d.s};render()},
  ex:d=>{const k=d.dk,on=D.ex[ME].includes(k);act(on?`${fmt(k)} open for fixtures`:`${fmt(k)} marked as no fixtures`,()=>{D.ex[ME]=on?D.ex[ME].filter(x=>x!=k):D.ex[ME].concat(k)})},
  socsread:()=>toast('In the live version this reads your SOCS feed. Nothing to read in the prototype.'),
- socs:()=>{const sp=U.sport;const rows=D.fx.filter(f=>f.st=='on'&&f.sport==sp&&mine(f)).sort((a,b)=>(a.date+a.age+a.letter).localeCompare(b.date+b.age+b.letter));
-  const csv=['Date,Sport,Team,Opponent,Home/Away,Kick-off',...rows.map(f=>[f.date,sp,`${f.age} ${f.letter}`,`"${nm(other(f))}"`,f.h==ME?'Home':'Away',f.time].join(','))].join('\n');
-  const show=()=>openM(`<h2>${sp} fixtures for SOCS</h2><p class="mut" style="margin:0">${rows.length} confirmed fixtures across the year. The exact column layout would be agreed with SOCS.</p><textarea style="min-height:260px;font-size:14px" readonly>${esc(csv)}</textarea>`);
-  try{navigator.clipboard.writeText(csv).then(()=>{toast(`${rows.length} fixtures copied`);show()},show)}catch(e){show()}},
+ socs:()=>{const sp=U.sport;const all=D.fx.filter(f=>f.st=='on'&&f.sport==sp&&mine(f)),rows=all.filter(f=>f.h==ME).sort((a,b)=>(a.date+a.age+a.letter).localeCompare(b.date+b.age+b.letter)),away=all.length-rows.length;
+  const csv=['Date,Sport,Team,Opponent,Home/Away,Kick-off',...rows.map(f=>[f.date,sp,`${f.age} ${f.letter}`,`"${nm(other(f))}"`,'Home',f.time].join(','))].join('\n');
+  const show=()=>openM(`<h2>${sp} fixtures for you to enter in SOCS</h2><p class="mut" style="margin:0">${rows.length} home fixture${rows.length==1?'':'s'}. The home school enters each fixture once, and SOCS copies it into the opponent's listing. Your ${away} away fixture${away==1?'':'s'} will appear once the home schools enter them, so do not add those yourself. The exact column layout would be agreed with SOCS.</p><textarea style="min-height:260px;font-size:14px" readonly aria-label="Fixtures as CSV">${esc(csv)}</textarea>`);
+  try{navigator.clipboard.writeText(csv).then(()=>{toast(`${rows.length} home fixtures copied`);show()},show)}catch(e){show()}},
  invite:()=>{menu(false);openM(`<h2>Invite a school</h2><p class="mut" style="margin:0">The director of sport gets an email with a link to join. Only member schools can invite.</p>
   <label class="full">School <input id="is"></label><label class="full">Director of sport <input id="in"></label><label class="full">School email <input id="ie" type="email"></label>
   <button class="b pri" data-a="inv">Send invitation</button>`)},
  inv:()=>{const s=$('#is').value.trim(),n=$('#in').value.trim(),e=$('#ie').value.trim();if(!s||!e)return toast('Add the school and an email');D.onb.invite=1;closeM();act(`Invitation for ${s} ready`,()=>{D.invites.push({school:s,name:n,email:e,at:'Just now'});log(`You invited ${s} to join. In the live version they would get an email.`)})},
  signout:()=>{menu(false);closeM();U.out=true;render();scrollTo(0,0)},
  signin:()=>{U.out=false;render()},
- back:()=>{const v=U.stack.pop();if(!v)return go('home');U.backing=true;go(v)},
  pconf:d=>{const t=TERMS.find(x=>x.id==d.t),l=pencils(t);act(`${l.length} fixtures confirmed for ${t.name}`,()=>{l.forEach(p=>addFx(p.a.sport,p.dk,p.age,p.l,p.h,p.h==ME?p.a.opp:ME,kick(p.dk,p.a.sport),'Confirmed from a standing fixture'));log(`You confirmed ${l.length} provisional fixtures for ${t.name}. Each school would get one email listing theirs.`)})},
  agok:d=>{const a=D.agr.find(x=>x.id==d.id);act(`Standing fixture agreed with ${nm(a.opp)}`,()=>{a.st='agreed';log(`Standing ${a.sport.toLowerCase()} fixture with ${nm(a.opp)} agreed from ${a.from}.`)})},
  agno:d=>{const a=D.agr.find(x=>x.id==d.id);act(a.st=='agreed'?'Agreement ended':'Proposal declined',()=>{a.st='ended'})},
@@ -1628,7 +1508,9 @@ const A={
  chg:d=>chgModal(d.t||U.term),
  chgack:d=>{act('Marked as up to date in SOCS',()=>{D.ack[d.t]=D.changes.filter(c=>c.term==d.t).length})},
  chgcopy:d=>{const txt=D.changes.filter(c=>c.term==d.t).map(c=>c.x).join('\n');try{navigator.clipboard.writeText(txt).then(()=>toast('Changes copied'),()=>toast('Copy not available here'))}catch(e){toast('Copy not available here')}},
- undo:()=>{const s=U.undo.pop();if(!s)return;D=JSON.parse(s);render();toast('Undone')}
+ undo:()=>{const s=U.undo.pop();if(!s)return toast('Nothing to undo');D=JSON.parse(s);render();toast('Undone')},
+ toastx:()=>{clearTimeout(tt);$('#toast').hidden=true},
+ reset:()=>resetDemo()
 };
 const C={
  asme:()=>switchTo($('#asme').value),
@@ -1644,7 +1526,8 @@ document.addEventListener('click',e=>{
  if(!$('#menu').hidden&&!e.target.closest('#menu')&&!e.target.closest('#mb'))menu(false);
  if(b&&A[b.dataset.a]&&!b.disabled)A[b.dataset.a](b.dataset,b);else if(e.target.id=='ov')closeM();
 });
-document.addEventListener('input',e=>{if(e.target.id=='sq'){$('#sr').innerHTML=searchRes(e.target.value)}});
+document.addEventListener('input',e=>{if(e.target.id=='sq'){$('#sr').innerHTML=searchRes(e.target.value);srCount()}});
+document.addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp'].includes(e.key))return;const inSr=e.target.closest&&e.target.closest('#sr');if(e.target.id!='sq'&&!inSr)return;const bs=[...document.querySelectorAll('#sr button')];if(!bs.length)return;e.preventDefault();const i=bs.indexOf(e.target),n=e.key=='ArrowDown'?(i<0?0:Math.min(bs.length-1,i+1)):i-1;n<0?$('#sq').focus():bs[n].focus()});
 addEventListener('resize',()=>{if(U.tour!=null&&!$('#tour').hidden)tour(U.tour)});
 /* customise: pointer drag + resize */
 document.addEventListener('pointermove',e=>{if(!U.edit)return;const w=e.target.closest&&e.target.closest('#hlay .wg.ed');document.querySelectorAll('#hlay .wg.nearedge').forEach(x=>x!=w&&x.classList.remove('nearedge'));if(w){const r=w.getBoundingClientRect();w.classList.toggle('nearedge',e.clientX>r.right-30)}});
@@ -1653,7 +1536,7 @@ function fitBoard(){const hl=$('#hlay'),bd=$('#board'),m=$('main');if(!hl||!bd)r
 addEventListener('resize',()=>U.edit&&fitBoard());
 function layoutFromDom(){return [...document.querySelectorAll('#hlay .wg')].map(w=>({id:w.dataset.w,w:+(w.className.match(/\bw([123])\b/)||[0,1])[1]}))}
 document.addEventListener('pointerdown',e=>{
- const w=e.target.closest&&e.target.closest('#hlay .wg.ed');if(!w||e.button>0)return;
+ const w=e.target.closest&&e.target.closest('#hlay .wg.ed');if(!w||e.button>0||e.target.closest('.wctl'))return;
  {const xb=w.querySelector('.wx').getBoundingClientRect();if(e.target.closest('.wx')||(e.clientX>=xb.left-4&&e.clientX<=xb.right+4&&e.clientY>=xb.top-4&&e.clientY<=xb.bottom+4)){e.preventDefault();const id=w.dataset.w;setLayout(getLayout().filter(x=>x.id!=id));toast(`${WT[id]} removed`);return}}
  e.preventDefault();
  const wr=w.getBoundingClientRect(),rz=e.target.closest('.wrz')||e.clientX>wr.right-30,board=$('#board').getBoundingClientRect(),colW=board.width/3;
@@ -1669,15 +1552,18 @@ document.addEventListener('pointerdown',e=>{
  addEventListener('pointermove',mv);addEventListener('pointerup',up);
 });
 document.addEventListener('change',e=>{const c=e.target.dataset&&e.target.dataset.c;if(c&&C[c])C[c]()});
-document.addEventListener('keydown',e=>{if(e.key=='Escape'&&U.edit&&$('#ov').hidden){U.edit=false;render();return}const tg=e.target,typing=tg&&(tg.tagName=='INPUT'||tg.tagName=='TEXTAREA'||tg.tagName=='SELECT');if(!U.out&&((e.key=='/'&&!typing)||(e.key.toLowerCase()=='k'&&(e.ctrlKey||e.metaKey)))){e.preventDefault();searchModal();return}if(U.tour!=null&&U.tour!==undefined&&!$('#tour').hidden){if(e.key=='Escape')return endTour();if(e.key=='ArrowRight')return tour(U.tour+1);if(e.key=='ArrowLeft')return tour(U.tour-1)}if(e.key=='Enter'&&!e.shiftKey&&tg&&tg.id=='cmsg'){e.preventDefault();const b=$('[data-a=csend]');b&&b.click();return}if(e.key=='Enter'&&tg&&tg.id=='sq'){const f=$('#sr button');f&&f.click();return}if(e.key=='Escape'){if(!$('#ov').hidden)closeM();else if(!$('#menu').hidden){menu(false);$('#mb').focus()}}});
-function route(){const h=location.hash.slice(1),nv=VIEWS[h]?h:'home';if(nv!='home')U.edit=false;if(!U.backing&&U.view&&nv!=U.view)U.stack.push(U.view);U.backing=false;U.view=nv;render()}
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&U.edit&&$('#ov').hidden){U.edit=false;render();return}const tg=e.target,typing=tg&&(tg.tagName=='INPUT'||tg.tagName=='TEXTAREA'||tg.tagName=='SELECT');if(!U.out&&!typing&&(e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()=='z'){e.preventDefault();A.undo();return}if(!U.out&&((e.key=='/'&&!typing)||(e.key.toLowerCase()=='k'&&(e.ctrlKey||e.metaKey)))){e.preventDefault();searchModal();return}if(U.tour!=null&&U.tour!==undefined&&!$('#tour').hidden){if(e.key=='Escape')return endTour();if(e.key=='ArrowRight')return tour(U.tour+1);if(e.key=='ArrowLeft')return tour(U.tour-1)}if(e.key=='Enter'&&!e.shiftKey&&tg&&tg.id=='cmsg'){e.preventDefault();const b=$('[data-a=csend]');b&&b.click();return}if(e.key=='Enter'&&tg&&tg.id=='sq'){const f=$('#sr button');f&&f.click();return}if(e.key=='Escape'){if(!$('#ov').hidden)closeM();else if(!$('#menu').hidden){menu(false);$('#mb').focus()}}});
+function route(){const h=location.hash.slice(1),nv=VIEWS[h]?h:'home';if(nv!='home')U.edit=false;U.view=nv;render()}
 addEventListener('hashchange',route);
+const SAVEKEY='fxDemo1';let svT;
+function saveDemo(){clearTimeout(svT);svT=setTimeout(()=>{try{localStorage.setItem(SAVEKEY,JSON.stringify({D,me:sch(ME).who}))}catch(e){}},400)}
+function loadDemo(){try{const s=JSON.parse(localStorage.getItem(SAVEKEY)||'null');if(s&&s.D&&s.D.fx){if(s.me)sch('lud').who=s.me;return s.D}}catch(e){}return null}
+function resetDemo(){if(!U.resetArm){U.resetArm=1;setTimeout(()=>U.resetArm=0,5000);return toast('Select Reset demo again to clear your changes and start over')}U.resetArm=0;try{localStorage.removeItem(SAVEKEY);localStorage.removeItem('fxLayout2');localStorage.removeItem('fxHome');localStorage.removeItem('fxTour')}catch(e){}sch('lud').who='Ben Green';ME='lud';U.tested=false;U.undo=[];U.layout=null;U.chat=null;U.find=null;U.bulk=null;U.edit=false;closeM();seed();go('home');toast('Demo reset to the sample data')}
 function start(saved){
- if(saved&&saved.D){D=saved.D;U.term=saved.term||'lent27';U.sport=saved.sport||'Hockey'}else seed();
+ if(saved&&saved.D){D=saved.D;U.term=saved.term||'lent27';U.sport=saved.sport||'Hockey'}else{const s=loadDemo();if(s)D=s;else seed()}
  window.claude?.hot?.snapshot?.(()=>({D,term:U.term,sport:U.sport}));
  route();
- try{if(!localStorage.getItem('fxTour'))setTimeout(()=>{if(!U.out&&$('#ov').hidden)tour(0)},900)}catch(e){}
- try{window.claude?.use?.('downloads').then(d=>{if(d){U.dl=d;render()}}).catch(()=>{})}catch(e){}
+ try{window.claude?.use?.('downloads').then(d=>{if(d){U.dl=d}}).catch(()=>{})}catch(e){}
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
